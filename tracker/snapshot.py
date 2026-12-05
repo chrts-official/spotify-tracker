@@ -1,0 +1,206 @@
+"""Daily snapshot of Spotify play counts for every track of the tracked artists.
+
+  python -m tracker.snapshot                 # discover + snapshot, date = today in Nepal
+  python -m tracker.snapshot --no-discover   # only the tracks already in data/tracks.csv
+  python -m tracker.snapshot --limit 5       # quick test
+
+Writes:
+  data/tracks.csv                     every known track (grows as new releases appear)
+  data/snapshots/YYYY-MM-DD.csv       one row per track for that day
+  data/artists.csv                    one row per artist per day (monthly listeners)
+"""
+import argparse
+import csv
+import logging
+import random
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from .parse import monthly_listeners, track_playcount
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+NPT = timezone(timedelta(hours=5, minutes=45))
+log = logging.getLogger("tracker")
+
+TRACK_FIELDS = ["track_id", "track_name", "artist_id", "first_seen"]
+SNAP_FIELDS = ["snapshot_date", "captured_at_utc", "artist_id", "track_id", "track_name", "playcount", "status"]
+ARTIST_FIELDS = ["snapshot_date", "captured_at_utc", "artist_id", "artist_name", "monthly_listeners"]
+
+COLLECT_TRACKS_JS = """
+async () => {
+  const seen = new Map();
+  const nodes = [...document.querySelectorAll('[data-overlayscrollbars-viewport], .main-view-container__scroll-node')];
+  nodes.forEach(e => e.scrollTop = 0);
+  await new Promise(r => setTimeout(r, 800));
+  let still = 0, last = -1;
+  for (let i = 0; i < 300 && still < 12; i++) {
+    document.querySelectorAll('a[href*="/track/"]').forEach(a => {
+      const id = a.getAttribute('href').split('?')[0].split('/track/')[1];
+      const name = a.innerText.trim();
+      if (id && name && !seen.has(id)) seen.set(id, name.slice(0, 120));
+    });
+    nodes.forEach(e => e.scrollBy(0, 350));
+    await new Promise(r => setTimeout(r, 250));
+    still = seen.size === last ? still + 1 : 0;
+    last = seen.size;
+  }
+  return [...seen];
+}
+"""
+
+
+def read_csv(path):
+    if not path.exists():
+        return []
+    with path.open(newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def write_csv(path, fields, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+
+
+def load_artists():
+    out = []
+    for line in (ROOT / "config" / "artists.txt").read_text(encoding="utf-8").splitlines():
+        line = line.split("#", 1)[0].strip()
+        if line:
+            out.append(line.split("/artist/")[-1].split("?")[0])
+    return out
+
+
+class Browser:
+    def __enter__(self):
+        from playwright.sync_api import sync_playwright
+        self.pw = sync_playwright().start()
+        self.browser = self.pw.chromium.launch(headless=True)
+        self.ctx = self.browser.new_context(locale="en-US", viewport={"width": 1400, "height": 1000})
+        self.page = self.ctx.new_page()
+        return self
+
+    def __exit__(self, *exc):
+        for f in (self.ctx.close, self.browser.close, self.pw.stop):
+            try:
+                f()
+            except Exception:
+                pass
+
+    def text(self):
+        try:
+            return self.page.locator("main").inner_text(timeout=2000)
+        except Exception:
+            return ""
+
+    def goto(self, url):
+        self.page.goto(url, wait_until="domcontentloaded", timeout=45000)
+
+    def track_count(self, track_id, wait_s=15):
+        """(playcount, status). status: ok | hidden | failed"""
+        self.goto(f"https://open.spotify.com/track/{track_id}")
+        deadline = time.time() + wait_s
+        while time.time() < deadline:
+            self.page.wait_for_timeout(500)
+            txt = self.text()
+            count = track_playcount(txt)
+            if count is not None:
+                return count, "ok"
+            # page fully rendered but no count -> Spotify hides it (very low plays)
+            if "Recommended" in txt or "Popular Tracks by" in txt:
+                return None, "hidden"
+        return None, "failed"
+
+    def artist_info(self, artist_id):
+        self.goto(f"https://open.spotify.com/artist/{artist_id}")
+        for _ in range(30):
+            self.page.wait_for_timeout(500)
+            txt = self.text()
+            ml = monthly_listeners(txt)
+            if ml is not None:
+                name = txt.strip().split("\n", 1)[0].strip()
+                return name, ml
+        return None, None
+
+    def discography_tracks(self, artist_id):
+        self.goto(f"https://open.spotify.com/artist/{artist_id}/discography/all")
+        self.page.wait_for_timeout(5000)
+        return self.page.evaluate(COLLECT_TRACKS_JS)
+
+
+def run(discover=True, limit=None, pace=1.0):
+    now = datetime.now(timezone.utc)
+    day = now.astimezone(NPT).date().isoformat()
+    captured = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    artists = load_artists()
+
+    tracks_path = DATA / "tracks.csv"
+    tracks = {r["track_id"]: r for r in read_csv(tracks_path)}
+    artist_rows = [r for r in read_csv(DATA / "artists.csv") if r["snapshot_date"] != day]
+
+    with Browser() as b:
+        for artist_id in artists:
+            name, ml = b.artist_info(artist_id)
+            artist_rows.append({"snapshot_date": day, "captured_at_utc": captured, "artist_id": artist_id,
+                                "artist_name": name or "", "monthly_listeners": ml if ml is not None else ""})
+            log.info("artist %s (%s): %s monthly listeners", artist_id, name, ml)
+            if discover:
+                try:
+                    found = b.discography_tracks(artist_id)
+                    new = 0
+                    for tid, tname in found:
+                        if tid not in tracks:
+                            tracks[tid] = {"track_id": tid, "track_name": tname,
+                                           "artist_id": artist_id, "first_seen": day}
+                            new += 1
+                    log.info("discography: %d tracks seen, %d new", len(found), new)
+                except Exception as e:
+                    log.warning("discovery failed for %s: %s", artist_id, e)
+
+        todo = [t for t in tracks.values() if t["artist_id"] in artists]
+        if limit:
+            todo = todo[:limit]
+        results = {}
+        for attempt in (1, 2):
+            pending = [t for t in todo if results.get(t["track_id"], (None, "failed"))[1] == "failed"]
+            for i, t in enumerate(pending, 1):
+                try:
+                    results[t["track_id"]] = b.track_count(t["track_id"])
+                except Exception as e:
+                    log.warning("track %s error: %s", t["track_id"], e)
+                    results[t["track_id"]] = (None, "failed")
+                log.info("[%d/%d] %s -> %s", i, len(pending), t["track_name"], results[t["track_id"]])
+                time.sleep(pace * random.uniform(0.5, 1.5))
+
+    snap = [{"snapshot_date": day, "captured_at_utc": captured, "artist_id": t["artist_id"],
+             "track_id": t["track_id"], "track_name": t["track_name"],
+             "playcount": "" if results[t["track_id"]][0] is None else results[t["track_id"]][0],
+             "status": results[t["track_id"]][1]} for t in todo]
+    write_csv(tracks_path, TRACK_FIELDS, sorted(tracks.values(), key=lambda r: (r["artist_id"], r["first_seen"], r["track_name"])))
+    write_csv(DATA / "snapshots" / f"{day}.csv", SNAP_FIELDS, snap)
+    write_csv(DATA / "artists.csv", ARTIST_FIELDS, artist_rows)
+
+    ok = sum(1 for r in snap if r["status"] == "ok")
+    failed = sum(1 for r in snap if r["status"] == "failed")
+    print(f"{day}: {ok} ok, {len(snap) - ok - failed} hidden, {failed} failed, {len(snap)} tracks")
+    # Fail the job if most tracks failed, so GitHub emails you.
+    return 1 if snap and failed > len(snap) / 2 else 0
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser()
+    p.add_argument("--no-discover", action="store_true")
+    p.add_argument("--limit", type=int)
+    p.add_argument("--pace", type=float, default=1.0)
+    a = p.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    return run(discover=not a.no_discover, limit=a.limit, pace=a.pace)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

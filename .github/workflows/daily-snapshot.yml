@@ -1,0 +1,68 @@
+name: Daily Spotify snapshot
+
+on:
+  schedule:
+    - cron: "15 18 * * *"   # 18:15 UTC = 00:00 Nepal time (UTC+5:45)
+  workflow_dispatch:         # "Run workflow" button for manual runs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+env:
+  END_DATE: "2027-01-05"     # one-month test; scheduled runs after this date do nothing
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check test window
+        id: window
+        run: |
+          today=$(TZ=Asia/Kathmandu date +%F)
+          echo "Nepal date: $today"
+          if [[ "${{ github.event_name }}" == "schedule" && "$today" > "$END_DATE" ]]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "Test period over, skipping."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.window.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        if: steps.window.outputs.run == 'true'
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Tests
+        if: steps.window.outputs.run == 'true'
+        run: python -m unittest discover -s tests -v
+
+      - name: Take snapshot
+        if: steps.window.outputs.run == 'true'
+        run: python -m tracker.snapshot
+
+      - name: Build daily streams report
+        if: ${{ !cancelled() && steps.window.outputs.run == 'true' }}
+        run: python -m tracker.report
+
+      - name: Commit data
+        if: ${{ !cancelled() && steps.window.outputs.run == 'true' }}
+        run: |
+          git config user.name "chrts-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "No data changes"; exit 0; fi
+          git commit -m "Snapshot $(TZ=Asia/Kathmandu date +%F)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
