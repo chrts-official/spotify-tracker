@@ -32,7 +32,7 @@ class TestSelect(unittest.TestCase):
 class TestChartSongs(unittest.TestCase):
     def test_chart_songs_load(self):
         songs = load_chart_songs()
-        self.assertEqual(len(songs), 63)
+        self.assertEqual(len(songs), 65)
         bahun = songs["2FWfg0We4kZ6FNUlwQ8uwp"]
         self.assertEqual(bahun["chrts_artist"], "Binod Bhandari")
         self.assertTrue(bahun["review_note"].startswith("Review needed"))
