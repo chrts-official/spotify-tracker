@@ -190,7 +190,15 @@ class Browser:
         as release cards (album links only). Handle both; with cards, open each
         release. Stops early once more than max_tracks are known.
         """
-        self.goto(f"https://open.spotify.com/artist/{artist_id}/discography/all")
+        # Loading /discography/all directly returns "Page not found" for
+        # logged-out visitors, so open the artist page and navigate in-app.
+        if f"/artist/{artist_id}" not in self.page.url:
+            self.goto(f"https://open.spotify.com/artist/{artist_id}")
+            self.page.wait_for_timeout(4000)
+        self.page.evaluate("""(id) => {
+            history.pushState({}, '', '/artist/' + id + '/discography/all');
+            dispatchEvent(new PopStateEvent('popstate'));
+        }""", artist_id)
         self.page.wait_for_timeout(5000)
         tracks = self.page.evaluate(COLLECT_LINKS_JS, "track")
         if tracks:

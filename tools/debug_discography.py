@@ -6,9 +6,10 @@ artist = sys.argv[1] if len(sys.argv) > 1 else "3Z3yPo3SbczpDs4FpY9ixA"
 with sync_playwright() as pw:
     b = pw.chromium.launch(headless=True)
     p = b.new_context(locale="en-US", viewport={"width": 1400, "height": 1000}).new_page()
-    for url in (f"https://open.spotify.com/artist/{artist}/discography/all",
-                f"https://open.spotify.com/artist/{artist}/discography/album"):
-        p.goto(url, wait_until="domcontentloaded", timeout=45000)
+    p.goto(f"https://open.spotify.com/artist/{artist}", wait_until="domcontentloaded", timeout=45000)
+    p.wait_for_timeout(5000)
+    for url in (f"/artist/{artist}/discography/all",):
+        p.evaluate("(u) => { history.pushState({}, '', u); dispatchEvent(new PopStateEvent('popstate')); }", url)
         p.wait_for_timeout(8000)
         print("=== URL:", p.url, "| title:", p.title())
         print(p.evaluate("""() => ({
