@@ -3,6 +3,8 @@ name: Daily Spotify snapshot
 on:
   schedule:
     - cron: "15 18 * * *"   # 18:15 UTC = 00:00 Nepal time (UTC+5:45)
+    - cron: "45 19 * * *"   # backups: GitHub sometimes delays or drops scheduled runs.
+    - cron: "15 22 * * *"   # A backup skips itself if today's snapshot already exists.
   workflow_dispatch:         # "Run workflow" button for manual runs
 
 permissions:
@@ -29,6 +31,8 @@ jobs:
           echo "Nepal date: $today"
           if [[ "${{ github.event_name }}" == "schedule" && "$today" > "$END_DATE" ]]; then
             echo "run=false" >> "$GITHUB_OUTPUT"; echo "Test period over, skipping."
+          elif [[ "${{ github.event_name }}" == "schedule" && -f "data/snapshots/$today.csv" ]]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "Snapshot for $today already taken, skipping."
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
