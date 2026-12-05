@@ -1,6 +1,6 @@
 import unittest
 
-from tracker.snapshot import load_artists, select_tracks
+from tracker.snapshot import load_artists, load_chart_songs, select_tracks
 
 
 def disco(n):
@@ -27,6 +27,15 @@ class TestSelect(unittest.TestCase):
         artists = load_artists()
         self.assertEqual(artists["3Z3yPo3SbczpDs4FpY9ixA"], "auto")
         self.assertEqual(len(artists), 51)
+
+
+class TestChartSongs(unittest.TestCase):
+    def test_chart_songs_load(self):
+        songs = load_chart_songs()
+        self.assertEqual(len(songs), 63)
+        bahun = songs["2FWfg0We4kZ6FNUlwQ8uwp"]
+        self.assertEqual(bahun["chrts_artist"], "Binod Bhandari")
+        self.assertTrue(bahun["review_note"].startswith("Review needed"))
 
 
 if __name__ == "__main__":

@@ -28,7 +28,8 @@ log = logging.getLogger("tracker")
 TRACK_FIELDS = ["track_id", "track_name", "artist_id", "first_seen", "reason"]
 FULL_LIMIT = 40   # "auto" artists with more tracks than this get top 10 popular + 10 latest
 TOP_N = 10
-SNAP_FIELDS = ["snapshot_date", "captured_at_utc", "artist_id", "track_id", "track_name", "playcount", "status"]
+SNAP_FIELDS = ["snapshot_date", "captured_at_utc", "artist_id", "track_id", "track_name", "playcount", "status",
+               "chrts_artist", "chart_song", "review_note"]
 ARTIST_FIELDS = ["snapshot_date", "captured_at_utc", "artist_id", "artist_name", "monthly_listeners"]
 
 POPULAR_JS = """
@@ -81,6 +82,12 @@ def write_csv(path, fields, rows):
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
+
+
+def load_chart_songs():
+    """Songs on chrts charts, matched to Spotify tracks: {track_id: row}."""
+    rows = read_csv(ROOT / "config" / "chart_songs.csv")
+    return {r["spotify_track_id"]: r for r in rows if r.get("spotify_track_id")}
 
 
 def load_artists():
@@ -280,6 +287,13 @@ def run(discover=True, limit=None, pace=1.0):
                     log.warning("discovery failed for %s: %s", artist_id, e)
 
         todo = [t for t in tracks.values() if t["artist_id"] in artists]
+        # Chart songs are always tracked, even when Spotify has them on another
+        # artist's profile (labelled with the chrts artist + a review note).
+        chart = load_chart_songs()
+        have = {t["track_id"] for t in todo}
+        for tid, c in chart.items():
+            if tid not in have:
+                todo.append({"track_id": tid, "track_name": c["spotify_title"], "artist_id": ""})
         if limit:
             todo = todo[:limit]
         results = {}
@@ -297,7 +311,10 @@ def run(discover=True, limit=None, pace=1.0):
     snap = [{"snapshot_date": day, "captured_at_utc": captured, "artist_id": t["artist_id"],
              "track_id": t["track_id"], "track_name": t["track_name"],
              "playcount": "" if results[t["track_id"]][0] is None else results[t["track_id"]][0],
-             "status": results[t["track_id"]][1]} for t in todo]
+             "status": results[t["track_id"]][1],
+             "chrts_artist": chart.get(t["track_id"], {}).get("chrts_artist", ""),
+             "chart_song": chart.get(t["track_id"], {}).get("chart_song", ""),
+             "review_note": chart.get(t["track_id"], {}).get("review_note", "")} for t in todo]
     write_csv(tracks_path, TRACK_FIELDS, sorted(tracks.values(), key=lambda r: (r["artist_id"], r["first_seen"], r["track_name"])))
     write_csv(DATA / "snapshots" / f"{day}.csv", SNAP_FIELDS, snap)
     write_csv(DATA / "artists.csv", ARTIST_FIELDS, artist_rows)

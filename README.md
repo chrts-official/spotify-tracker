@@ -26,6 +26,17 @@ Add the Spotify artist ID (or link) as a new line in `config/artists.txt`, optio
 
 Once a song is tracked it stays tracked, even if it later drops out of the top 10, so its history has no gaps. The `reason` column in `data/tracks.csv` shows why each song is tracked: `all`, `popular` or `latest`.
 
+## Chart songs
+
+`config/chart_songs.csv` matches every song on the chrts charts (Hot 50 and the four genre Top 10s) to its Spotify track. Each song was matched in this order:
+
+1. **Song name + artist** search on Spotify.
+2. **The artist's Spotify discography.**
+3. **Under another artist's profile.** If the song is on someone else's profile (for example *Bahun baje kina haseko*, which is under Khem Century), it's still tracked under the chrts artist name, with a `Review needed` note.
+4. **Not found.** If none of these work, the song is left out and its row explains why.
+
+Chart songs are tracked every day on top of each artist's own songs. In the snapshots they carry `chrts_artist`, `chart_song` and `review_note`. When the charts change, update this file.
+
 ## Run manually
 
 GitHub → **Actions** → **Daily Spotify snapshot** → **Run workflow**.
