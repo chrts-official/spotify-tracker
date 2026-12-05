@@ -45,16 +45,16 @@ async () => {
 }
 """
 
-COLLECT_TRACKS_JS = """
-async () => {
+COLLECT_LINKS_JS = """
+async (kind) => {
   const seen = new Map();
   const nodes = [...document.querySelectorAll('[data-overlayscrollbars-viewport], .main-view-container__scroll-node')];
   nodes.forEach(e => e.scrollTop = 0);
   await new Promise(r => setTimeout(r, 800));
   let still = 0, last = -1;
   for (let i = 0; i < 300 && still < 12; i++) {
-    document.querySelectorAll('a[href*="/track/"]').forEach(a => {
-      const id = a.getAttribute('href').split('?')[0].split('/track/')[1];
+    document.querySelectorAll(`main a[href*="/${kind}/"]`).forEach(a => {
+      const id = a.getAttribute('href').split('?')[0].split(`/${kind}/`)[1];
       const name = a.innerText.trim();
       if (id && name && !seen.has(id)) seen.set(id, name.slice(0, 120));
     });
@@ -166,10 +166,47 @@ class Browser:
                 return name, ml, popular
         return None, None, []
 
-    def discography_tracks(self, artist_id):
+    def album_tracks(self, album_id):
+        self.goto(f"https://open.spotify.com/album/{album_id}")
+        for _ in range(24):
+            self.page.wait_for_timeout(500)
+            found = self.page.evaluate("""() => {
+              const seen = new Map();
+              document.querySelectorAll('main a[href*="/track/"]').forEach(a => {
+                const id = a.getAttribute('href').split('?')[0].split('/track/')[1];
+                const name = a.innerText.trim();
+                if (id && name && !seen.has(id)) seen.set(id, name.slice(0, 120));
+              });
+              return [...seen];
+            }""")
+            if found:
+                return found
+        return []
+
+    def discography_tracks(self, artist_id, max_tracks=None):
+        """Artist's own tracks, newest release first.
+
+        Spotify shows the discography either as tracklists (has track links) or
+        as release cards (album links only). Handle both; with cards, open each
+        release. Stops early once more than max_tracks are known.
+        """
         self.goto(f"https://open.spotify.com/artist/{artist_id}/discography/all")
         self.page.wait_for_timeout(5000)
-        return self.page.evaluate(COLLECT_TRACKS_JS)
+        tracks = self.page.evaluate(COLLECT_LINKS_JS, "track")
+        if tracks:
+            return tracks
+        albums = self.page.evaluate(COLLECT_LINKS_JS, "album")
+        log.info("discography shows %d releases", len(albums))
+        seen, out = set(), []
+        for album_id, _ in albums:
+            for tid, name in self.album_tracks(album_id):
+                if tid not in seen:
+                    seen.add(tid)
+                    out.append([tid, name])
+            if max_tracks and len(out) > max_tracks:
+                break
+            time.sleep(random.uniform(0.3, 0.9))
+        return out
 
 
 def run(discover=True, limit=None, pace=1.0):
@@ -190,7 +227,7 @@ def run(discover=True, limit=None, pace=1.0):
             log.info("artist %s (%s): %s monthly listeners, %d popular", artist_id, name, ml, len(popular))
             if discover:
                 try:
-                    found = b.discography_tracks(artist_id)
+                    found = b.discography_tracks(artist_id, None if mode == "full" else FULL_LIMIT)
                     chosen = select_tracks(mode, popular, found)
                     new = 0
                     for tid, tname, reason in chosen:
@@ -198,7 +235,7 @@ def run(discover=True, limit=None, pace=1.0):
                             tracks[tid] = {"track_id": tid, "track_name": tname, "artist_id": artist_id,
                                            "first_seen": day, "reason": reason}
                             new += 1
-                    log.info("discography: %d tracks, mode=%s, %d selected, %d new",
+                    log.info("discography: %d tracks seen, mode=%s, %d selected, %d new",
                              len(found), mode, len(chosen), new)
                 except Exception as e:
                     log.warning("discovery failed for %s: %s", artist_id, e)
