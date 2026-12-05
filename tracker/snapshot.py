@@ -25,9 +25,25 @@ DATA = ROOT / "data"
 NPT = timezone(timedelta(hours=5, minutes=45))
 log = logging.getLogger("tracker")
 
-TRACK_FIELDS = ["track_id", "track_name", "artist_id", "first_seen"]
+TRACK_FIELDS = ["track_id", "track_name", "artist_id", "first_seen", "reason"]
+FULL_LIMIT = 40   # "auto" artists with more tracks than this get top 10 popular + 10 latest
+TOP_N = 10
 SNAP_FIELDS = ["snapshot_date", "captured_at_utc", "artist_id", "track_id", "track_name", "playcount", "status"]
 ARTIST_FIELDS = ["snapshot_date", "captured_at_utc", "artist_id", "artist_name", "monthly_listeners"]
+
+POPULAR_JS = """
+async () => {
+  const leaf = [...document.querySelectorAll('main *')].find(e => e.children.length === 0 && /^(see more|show more)$/i.test(e.textContent.trim()));
+  if (leaf) { (leaf.closest('button,[role=button]') || leaf).click(); await new Promise(r => setTimeout(r, 1500)); }
+  const seen = new Map();
+  document.querySelectorAll('main a[href*="/track/"]').forEach(a => {
+    const id = a.getAttribute('href').split('?')[0].split('/track/')[1];
+    const name = a.innerText.trim();
+    if (id && name && !seen.has(id)) seen.set(id, name.slice(0, 120));
+  });
+  return [...seen].slice(0, 10);
+}
+"""
 
 COLLECT_TRACKS_JS = """
 async () => {
@@ -68,11 +84,30 @@ def write_csv(path, fields, rows):
 
 
 def load_artists():
-    out = []
+    """{artist_id: mode}. Line format: `<id or link> [full|auto]  # comment`."""
+    out = {}
     for line in (ROOT / "config" / "artists.txt").read_text(encoding="utf-8").splitlines():
-        line = line.split("#", 1)[0].strip()
-        if line:
-            out.append(line.split("/artist/")[-1].split("?")[0])
+        parts = line.split("#", 1)[0].split()
+        if not parts:
+            continue
+        artist_id = parts[0].split("/artist/")[-1].split("?")[0]
+        out[artist_id] = parts[1].lower() if len(parts) > 1 else "auto"
+    return out
+
+
+def select_tracks(mode, popular, discography, limit=FULL_LIMIT, top_n=TOP_N):
+    """Which (track_id, name, reason) to track for one artist.
+
+    discography is newest-first (Spotify's default order on discography/all).
+    """
+    if mode == "full" or len(discography) <= limit:
+        return [(tid, name, "all") for tid, name in discography]
+    picked, out = set(), []
+    for reason, items in (("popular", popular[:top_n]), ("latest", discography[:top_n])):
+        for tid, name in items:
+            if tid not in picked:
+                picked.add(tid)
+                out.append((tid, name, reason))
     return out
 
 
@@ -124,8 +159,12 @@ class Browser:
             ml = monthly_listeners(txt)
             if ml is not None:
                 name = txt.strip().split("\n", 1)[0].strip()
-                return name, ml
-        return None, None
+                try:
+                    popular = self.page.evaluate(POPULAR_JS)
+                except Exception:
+                    popular = []
+                return name, ml, popular
+        return None, None, []
 
     def discography_tracks(self, artist_id):
         self.goto(f"https://open.spotify.com/artist/{artist_id}/discography/all")
@@ -144,21 +183,23 @@ def run(discover=True, limit=None, pace=1.0):
     artist_rows = [r for r in read_csv(DATA / "artists.csv") if r["snapshot_date"] != day]
 
     with Browser() as b:
-        for artist_id in artists:
-            name, ml = b.artist_info(artist_id)
+        for artist_id, mode in artists.items():
+            name, ml, popular = b.artist_info(artist_id)
             artist_rows.append({"snapshot_date": day, "captured_at_utc": captured, "artist_id": artist_id,
                                 "artist_name": name or "", "monthly_listeners": ml if ml is not None else ""})
-            log.info("artist %s (%s): %s monthly listeners", artist_id, name, ml)
+            log.info("artist %s (%s): %s monthly listeners, %d popular", artist_id, name, ml, len(popular))
             if discover:
                 try:
                     found = b.discography_tracks(artist_id)
+                    chosen = select_tracks(mode, popular, found)
                     new = 0
-                    for tid, tname in found:
-                        if tid not in tracks:
-                            tracks[tid] = {"track_id": tid, "track_name": tname,
-                                           "artist_id": artist_id, "first_seen": day}
+                    for tid, tname, reason in chosen:
+                        if tid not in tracks:          # tracks stay tracked once added
+                            tracks[tid] = {"track_id": tid, "track_name": tname, "artist_id": artist_id,
+                                           "first_seen": day, "reason": reason}
                             new += 1
-                    log.info("discography: %d tracks seen, %d new", len(found), new)
+                    log.info("discography: %d tracks, mode=%s, %d selected, %d new",
+                             len(found), mode, len(chosen), new)
                 except Exception as e:
                     log.warning("discovery failed for %s: %s", artist_id, e)
 

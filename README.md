@@ -19,7 +19,12 @@ The same recording on a single and an album shares one Spotify count, so it appe
 
 ## Add an artist
 
-Add the Spotify artist ID (or link) as a new line in `config/artists.txt`. All of the artist's tracks are found on the next run.
+Add the Spotify artist ID (or link) as a new line in `config/artists.txt`, optionally followed by a mode:
+
+- **`auto`** (the default) tracks every song if the artist has 40 or fewer. Otherwise it tracks Spotify's top 10 popular songs plus the 10 newest.
+- **`full`** always tracks every song.
+
+Once a song is tracked it stays tracked, even if it later drops out of the top 10, so its history has no gaps. The `reason` column in `data/tracks.csv` shows why each song is tracked: `all`, `popular` or `latest`.
 
 ## Run manually
 
