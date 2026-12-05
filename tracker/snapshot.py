@@ -237,8 +237,20 @@ def run(discover=True, limit=None, pace=1.0):
                 try:
                     found = b.discography_tracks(artist_id, None if mode == "full" else FULL_LIMIT)
                     chosen = select_tracks(mode, popular, found)
+                    if found and any(r != "all" for _, _, r in chosen):
+                        # Catalogue is capped: stop tracking songs that were only
+                        # tracked because the artist used to be tracked in full.
+                        keep = {tid for tid, _, _ in chosen}
+                        dropped = [tid for tid, t in tracks.items()
+                                   if t["artist_id"] == artist_id and t.get("reason") == "all" and tid not in keep]
+                        for tid in dropped:
+                            del tracks[tid]
+                        if dropped:
+                            log.info("dropped %d songs no longer in top 10 / latest 10", len(dropped))
                     new = 0
                     for tid, tname, reason in chosen:
+                        if tid in tracks and tracks[tid].get("reason") == "all" and reason != "all":
+                            tracks[tid]["reason"] = reason
                         if tid not in tracks:          # tracks stay tracked once added
                             tracks[tid] = {"track_id": tid, "track_name": tname, "artist_id": artist_id,
                                            "first_seen": day, "reason": reason}

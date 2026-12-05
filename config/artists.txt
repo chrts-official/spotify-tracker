@@ -2,7 +2,7 @@
 #   full  = track every song
 #   auto  = every song if the artist has 40 or fewer, otherwise top 10 popular + 10 latest (default)
 # Lines starting with # are ignored. Once a song is tracked it stays tracked.
-3Z3yPo3SbczpDs4FpY9ixA  full   # Jamesy
+3Z3yPo3SbczpDs4FpY9ixA  auto   # Jamesy
 64e1cLbxkhpYCYOhdFsfzT  auto   # AMG EBK
 39hmdcQ130Za6MOBKaESC2  auto   # Young Ream
 20YBOyvKkIXm0gpMI1cVbN  auto
