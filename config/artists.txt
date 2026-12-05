@@ -2,8 +2,58 @@
 #   full  = track every song
 #   auto  = every song if the artist has 40 or fewer, otherwise top 10 popular + 10 latest (default)
 # Lines starting with # are ignored. Once a song is tracked it stays tracked.
+
+# Added manually
 3Z3yPo3SbczpDs4FpY9ixA  auto   # Jamesy
 64e1cLbxkhpYCYOhdFsfzT  auto   # AMG EBK
 39hmdcQ130Za6MOBKaESC2  auto   # Young Ream
-20YBOyvKkIXm0gpMI1cVbN  auto
-4bouw61zlIswQVRFVhGzLk  auto
+20YBOyvKkIXm0gpMI1cVbN  auto   # VTEN
+4bouw61zlIswQVRFVhGzLk  auto   # Eleena Chauhan
+
+# From chrts Hot 50 + genre Top 10s (week of 5 Dec 2026)
+2iDWTg1K0mBmGeVXXzxwAL  auto   # Binod Bhandari (main profile; several duplicates exist)
+16s3LiCNRcMLTgpXiJ3H4h  auto   # Prakash Dutraj
+0dEvrhNVs5x5i20nTEWuDJ  auto   # Shiva Pariyar
+1D0B4qrMRfjzDfBlijs3YH  auto   # Yabesh Thapa
+0HeDIdaYWPE0mpdfT4yIUt  auto   # John Rai
+0IXbZ2FQdbXpFeB4Udht6B  auto   # Khem Century
+3A8vvK1BM605LNNt27r8ZG  auto   # Shanti Shree Pariyar
+3LlLrea53M08PZsPyIQyCQ  auto   # Anurag Khadka
+0jY0UiPdS83ok2FvnVxsQL  auto   # Chirag Khadka (5:55)
+5R5EUMWsrYDt3ItavrP6C5  auto   # Sushant KC
+2KDTINgANslhPVBfLpNlz0  auto   # SACAR
+3E7EQp5VWsxLqyus9VwQFC  auto   # Prateek Khadka
+31yppmq1h1mPRzmXgmNKlI  auto   # YABI The G.O.A.T
+6uAvP0g4fZiF5zl8RJ4Lac  auto   # Swar
+6rpRkfcT5gYlB0HaniKGvb  auto   # Preezol Nepali
+7fDbGwEDLA4vtyPiNOFkwq  auto   # Aryan Magar
+67vGJOwTnIy6JeePf0IszV  auto   # Sushant Ghimire
+4Np2Az7mDMNpHNywtL2jQA  auto   # Bikki Gurung
+5sml6juxnDkUFi3K3bRAuq  auto   # Wangden Sherpa
+5D66YXDXvqMBJazF60Cru7  auto   # Vyoma
+3weEbZpMIvB6dHJjuXqcqB  auto   # Swoopna Suman
+3Q4cYEAfoUcxltv8pOfBWh  auto   # AYG
+4kvNHm8z2aHcIfzi3z2tBG  auto   # Bancharay
+4w6FE7Njn11PKOtFiukYDY  auto   # Rato Rani
+4E8UiuyXZcoWrGJ1QcHog4  auto   # Purna Rai
+6u1Z0JQ0gjUtZ5399p8uAG  auto   # Dipesh Lama
+0T6WzeHV9BAOgEdqCkq28k  auto   # Tuki (TUKI MUSIC)
+3dSiKDhXz6jbBNxFGSWO1y  auto   # Nawaj Ansari
+031HJ4e5eQm68GMYVRJmiU  auto   # Ujan Shakya
+7DpUj0xjA6iUPrvWgdQv64  auto   # Mr. D
+34CxSv0NpgYIt9eageGfKd  auto   # ShreeGo
+0mwek0hX8h6Cec15bdx6M7  auto   # Paschimey
+1m98lRsSVX0l8vVaWkRwhD  auto   # Trishna Gurung
+2c6wwBZU1LIbI6D9oRNT7j  auto   # Ciroi
+1g9EuVsLIu64fAP7LLqz13  auto   # Sarika KC
+6UNgDLnHnhpH1LWhw3BovX  auto   # Badal Thapa
+3bLWp801OAckSYWrb0sgsH  auto   # The Elements
+293foNppGAhRam87amfICC  auto   # Cobweb
+253199qyMnd7q6GltT2g5p  auto   # Chumbak
+0fa1dqYAHk0QXsBjLi6X4P  auto   # Karma Band
+2s5myQ3ZEion5MyWuxfUSo  auto   # The Dreamcatchers (Official)
+1deQzOQwArAsUgm2WdjtyI  auto   # Sajjan Raj Vaidya
+1o3w6uL4JCuQX19stjhf3F  auto   # Apurva Tamang
+2PbwGUNXtKItpfKEUCi500  auto   # ITISH (chart song not on Spotify; active profile)
+2rrac0Hg09ogb9uDfIgBIR  auto   # Young Wave (YOUNG WAVE MUSIC)
+0B4fI8pXTaXLabbie29tAU  auto   # Uniq Poet

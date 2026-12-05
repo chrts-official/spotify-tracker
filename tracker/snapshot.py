@@ -137,11 +137,30 @@ class Browser:
         self.page.goto(url, wait_until="domcontentloaded", timeout=45000)
 
     def track_count(self, track_id, wait_s=15):
-        """(playcount, status). status: ok | hidden | failed"""
-        self.goto(f"https://open.spotify.com/track/{track_id}")
+        """(playcount, status). status: ok | hidden | failed
+
+        Once a Spotify page is open, switch tracks inside the web app (about
+        3x faster than a full page load); fall back to a full load if that
+        doesn't produce the new page.
+        """
+        if "open.spotify.com" in self.page.url:
+            prev = self.page.title()
+            self.page.evaluate("""(id) => {
+                history.pushState({}, '', '/track/' + id);
+                dispatchEvent(new PopStateEvent('popstate'));
+            }""", track_id)
+            deadline = time.time() + 6
+            while time.time() < deadline:
+                self.page.wait_for_timeout(250)
+                if self.page.title() != prev and track_id in self.page.url:
+                    break
+            else:
+                self.goto(f"https://open.spotify.com/track/{track_id}")
+        else:
+            self.goto(f"https://open.spotify.com/track/{track_id}")
         deadline = time.time() + wait_s
         while time.time() < deadline:
-            self.page.wait_for_timeout(500)
+            self.page.wait_for_timeout(300)
             txt = self.text()
             count = track_playcount(txt)
             if count is not None:
@@ -294,7 +313,7 @@ def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--no-discover", action="store_true")
     p.add_argument("--limit", type=int)
-    p.add_argument("--pace", type=float, default=1.0)
+    p.add_argument("--pace", type=float, default=0.4)
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     return run(discover=not a.no_discover, limit=a.limit, pace=a.pace)
