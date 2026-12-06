@@ -57,3 +57,72 @@
 2PbwGUNXtKItpfKEUCi500  auto   # ITISH (chart song not on Spotify; active profile)
 2rrac0Hg09ogb9uDfIgBIR  auto   # Young Wave (YOUNG WAVE MUSIC)
 0B4fI8pXTaXLabbie29tAU  auto   # Uniq Poet
+
+# chrts artist registry (chrts-server seeds), added 6 Dec 2026
+6pHAcvh8UqpRLxJ9ADu4JA  auto   # Kamal Khatri
+1bhmp8nhm8Bddn9OKiptAT  auto   # 1974 AD
+2lb1yLe9iV16FKpCJ6R2pL  auto   # Akash Khadka
+3Ols8mMOUzTAbtPmkm7HTa  auto   # Albatross
+5QFomiFtF0mfREM04k9XRV  auto   # Anju Panta
+0A1Qr8l43fIqhB5aItVaMy  auto   # Arthur Gunn
+4agubnRqj4q1dPR2wuUniV  auto   # Ayush Gauchan
+4XucIvxOYGw0zChrCi8nZQ  auto   # Badri Pangeni
+10PevUUxHvpHMmnSABHeIt  auto   # Balen
+0iK3Z8bWIvj3PKVcUoOwGM  auto   # Bartika Eam Rai
+4LZnOLFXHlPo74mgrPhX9H  auto   # bekcha
+3sauLUNFUPvJVWIADSYTvZ  auto   # Bipul Chettri
+4Vg08hmIKaUU2iQeJ6LCVv  auto   # Bluesss
+2q7DlrGEPejgE0Nc2NqFEM  auto   # Diwas Gurung
+1JjfJkJQTU0jYDABpyqdau  auto   # Dong
+03gPsCI0nY7eN1XTPLuU2X  auto   # Hennie Baker
+4JDWG0j8Lfo8vG9EInupwJ  auto   # Kali Prasad Baskota
+7EIwJZcQBhl2R3lX66JXoF  auto   # Kamal k. Chhetri
+4dsJguZqirpWdLIreLdyCi  auto   # Kavi G
+57GOJfYkVbB8RLoHZgwOxO  auto   # Kelsang Shrestha
+06UpfDuA1GPopIwdbatkxJ  auto   # Krizn
+6YLrENtv01blZGXnqOuxuy  auto   # Laure (Matched via his credit on 'Pokhara Ma')
+3TcNMsKuZUc40MEFsKt3v1  auto   # Lil Jhola
+60zUKn8VMbii4A5pr1d4QF  auto   # Lil Norzza
+4JjJ07nhLz0AXWG9ao8NBD  auto   # Mahesh Kafle
+1uNdXclpzyUd9ueEmje014  auto   # Manas Ghale
+6bZWBTBrNeqTKCyVTdRhIs  auto   # Mc Flo
+7GbWIycyNLXTGQDvehjunM  auto   # Melina Rai
+1BDGSu1ntgVnBCrgcXJ6ce  auto   # Monkey Temple Nepal (Review needed: 'Monkey Temple' profile has only 72 listeners)
+77Bs0JAqLvsE1wDZqHvTxn  auto   # Nabin K Bhattarai
+7GnX7pGXdWtLObs16B1mFB  auto   # Nasty aka Donjean (Review needed: matched to 'Nasty' (7 profiles share the name))
+6LU0wTY2UxKu2O1yJo7WKU  auto   # Nati (Matched via his credit on 'SWOKHARA')
+5uVTzyCO2MknEPABhTCIkz  auto   # Neetesh Jung Kunwar
+7L463cv1boHIHSwm8aWebX  auto   # Nepathya
+1iCBZgVTTvTSn8imQ9XMaJ  auto   # Oasis Thapa
+3xyGArOOgsJozFuF2ynTxG  auto   # Pashupati Sharma
+1P615fABGO1PqYsSqOCA79  auto   # Phosphenes (Review needed: profile has only 21 listeners)
+2nf250dBP11CViGasSlqqY  auto   # Prabesh Kumar Shrestha
+5hcYAkz7DuyMy1JDinat5a  auto   # Prajina
+7gFajaOTzY428GZy5esfZb  auto   # Prakash Saput
+0RqzqV0kx1UnHr9ZHmvptl  auto   # Pramod Kharel
+7rEwUNVg5AYcD1MTlRJ5aj  auto   # Rachana Dahal
+1eU31MQ87dnzygk0YkP37v  auto   # Rajesh Payal Rai
+51H2QGK8QHxY7lT7lsqW8B  auto   # Rex (Review needed: matched to 'REX MUSIC' (artist of 'Trapoholic'))
+7cZKms5sobqqpTswyJfAQB  auto   # Rockheads
+5CzMXgbioXfdYjkS0Kpqcu  auto   # Rohit John Chettri
+6ngr7eH8iGANvFG3QJlSmh  auto   # Sabin Rai & The Pharaoh
+3SWItS4Rx0TeXI1tcc6gbz  auto   # Samir Shrestha
+3HvGfmYp6VzfSqAT9ccE6U  auto   # Satish
+2b7vi6wJNilzJhpjgplawr  auto   # Shailu Rai
+3kkNLwATkgYS5e0DwDmn2i  auto   # Shashwot Khadka
+7FkwKgrWfjYJ3sgAFgGr31  auto   # ST MAN
+59kBqCjoUv2hZEKyeRucT6  auto   # Sujan Chapagain
+0eHZ0q4Q533RDvbGKcQblC  auto   # Tanka Budathoki
+2yCX1Fy9mf2hkzeTmE3k1X  auto   # The Axe
+1fzFGucHkW9lOqVPSrKz7q  auto   # The Edge Band
+6So94AgQzV91d8k5xWb6wU  auto   # Tribal Rain
+6skAvH5F3We8Q2aw4GjoXZ  auto   # Trishala Gurung
+46ZpnrEIFxuqjcJLIxKLnN  auto   # Tunna Bell Thapa
+6vl1XAVrZBbKvuXJeOXeaB  auto   # Vek
+71IOoPxFfjsAKcSHMrmENY  auto   # VZN
+6qVdNsdXKmsoWx457D9WGR  auto   # Waiba Buddha
+0ZGkyyuNEY0YbkGBWhZ0g9  auto   # Yama Buddha
+2ULmN0vpneRB2nLApzfbu4  auto   # Yodda
+2E5fbJVEB5KqonDN0zsb4F  auto   # Young Gwala (Review needed: profile has 0 monthly listeners)
+4HT1TOJs3QffsWsU8NMGiH  auto   # YUNG 22
+# Not matched on Spotify yet: Purple, RZE
