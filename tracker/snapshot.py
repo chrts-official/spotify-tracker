@@ -10,6 +10,7 @@ Writes:
   data/artists.csv                    one row per artist per day (monthly listeners)
 """
 import argparse
+import json
 import csv
 import logging
 import random
@@ -125,6 +126,9 @@ class Browser:
         self.browser = self.pw.chromium.launch(headless=True)
         self.ctx = self.browser.new_context(locale="en-US", viewport={"width": 1400, "height": 1000})
         self.page = self.ctx.new_page()
+        # Timing and counters for test runs (tracker.snapshot --metrics).
+        self.stats = {"spa_nav": 0, "full_load": 0, "album_pages": 0}
+        self.track_secs = []
         return self
 
     def __exit__(self, *exc):
@@ -150,6 +154,13 @@ class Browser:
         3x faster than a full page load); fall back to a full load if that
         doesn't produce the new page.
         """
+        t0 = time.time()
+        try:
+            return self._track_count(track_id, wait_s)
+        finally:
+            self.track_secs.append(time.time() - t0)
+
+    def _track_count(self, track_id, wait_s):
         if "open.spotify.com" in self.page.url:
             prev = self.page.title()
             self.page.evaluate("""(id) => {
@@ -160,10 +171,13 @@ class Browser:
             while time.time() < deadline:
                 self.page.wait_for_timeout(250)
                 if self.page.title() != prev and track_id in self.page.url:
+                    self.stats["spa_nav"] += 1
                     break
             else:
+                self.stats["full_load"] += 1
                 self.goto(f"https://open.spotify.com/track/{track_id}")
         else:
+            self.stats["full_load"] += 1
             self.goto(f"https://open.spotify.com/track/{track_id}")
         deadline = time.time() + wait_s
         while time.time() < deadline:
@@ -193,6 +207,7 @@ class Browser:
         return None, None, []
 
     def album_tracks(self, album_id):
+        self.stats["album_pages"] += 1
         self.goto(f"https://open.spotify.com/album/{album_id}")
         for _ in range(24):
             self.page.wait_for_timeout(500)
@@ -243,7 +258,12 @@ class Browser:
         return out
 
 
-def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None):
+def _pct(xs, q):
+    xs = sorted(xs)
+    return round(xs[min(len(xs) - 1, int(q * len(xs)))], 2) if xs else None
+
+
+def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None, all_songs=False):
     """Snapshot all artists, or one shard of them (artist i goes to shard i % shards).
 
     With out_dir, write this run's parts there (snapshot.csv, tracks.csv,
@@ -256,13 +276,24 @@ def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None):
     artists = {k: v for i, (k, v) in enumerate(all_artists.items()) if i % shards == shard}
     log.info("shard %d/%d: %d of %d artists", shard + 1, shards, len(artists), len(all_artists))
 
+    if all_songs:
+        # Test mode: every artist's whole catalogue, whatever artists.txt says.
+        artists = {k: "full" for k in artists}
+    m = {"shard": shard, "shards": shards, "artists": len(artists), "all_songs": all_songs,
+         "pace": pace, "artist_page_s": 0.0, "discovery_s": 0.0, "tracks_found": 0,
+         "discovery_failed": 0, "per_artist": []}
+    t_start = time.time()
     tracks_path = DATA / "tracks.csv"
     tracks = {r["track_id"]: r for r in read_csv(tracks_path)}
     artist_rows = [r for r in read_csv(DATA / "artists.csv") if r["snapshot_date"] != day]
 
     with Browser() as b:
+        m["browser_start_s"] = round(time.time() - t_start, 1)
         for artist_id, mode in artists.items():
+            ta = time.time()
             name, ml, popular = b.artist_info(artist_id)
+            m["artist_page_s"] += time.time() - ta
+            td, found = time.time(), []
             artist_rows.append({"snapshot_date": day, "captured_at_utc": captured, "artist_id": artist_id,
                                 "artist_name": name or "", "monthly_listeners": ml if ml is not None else ""})
             log.info("artist %s (%s): %s monthly listeners, %d popular", artist_id, name, ml, len(popular))
@@ -291,7 +322,13 @@ def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None):
                     log.info("discography: %d tracks seen, mode=%s, %d selected, %d new",
                              len(found), mode, len(chosen), new)
                 except Exception as e:
+                    m["discovery_failed"] += 1
                     log.warning("discovery failed for %s: %s", artist_id, e)
+            m["discovery_s"] += time.time() - td
+            m["tracks_found"] += len(found)
+            m["per_artist"].append({"artist_id": artist_id, "name": name, "found": len(found),
+                                    "discovery_s": round(time.time() - td, 1)})
+        m["discovery_phase_s"] = round(time.time() - t_start - m["browser_start_s"], 1)
 
         todo = [t for t in tracks.values() if t["artist_id"] in artists]
         # Chart songs are always tracked, even when Spotify has them on another
@@ -304,8 +341,12 @@ def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None):
         if limit:
             todo = todo[:limit]
         results = {}
+        t_tracks = time.time()
+        m["retried"] = 0
         for attempt in (1, 2):
             pending = [t for t in todo if results.get(t["track_id"], (None, "failed"))[1] == "failed"]
+            if attempt == 2:
+                m["retried"] = len(pending)
             for i, t in enumerate(pending, 1):
                 try:
                     results[t["track_id"]] = b.track_count(t["track_id"])
@@ -314,6 +355,16 @@ def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None):
                     results[t["track_id"]] = (None, "failed")
                 log.info("[%d/%d] %s -> %s", i, len(pending), t["track_name"], results[t["track_id"]])
                 time.sleep(pace * random.uniform(0.5, 1.5))
+
+        m["track_phase_s"] = round(time.time() - t_tracks, 1)
+        m.update(b.stats)
+        m["track_reads"] = len(b.track_secs)
+        m["track_read_s"] = {"mean": round(sum(b.track_secs) / len(b.track_secs), 2) if b.track_secs else None,
+                             "p50": _pct(b.track_secs, 0.5), "p90": _pct(b.track_secs, 0.9),
+                             "max": _pct(b.track_secs, 1.0)}
+    m["total_s"] = round(time.time() - t_start, 1)
+    m["artist_page_s"] = round(m["artist_page_s"], 1)
+    m["discovery_s"] = round(m["discovery_s"], 1)
 
     snap = [{"snapshot_date": day, "captured_at_utc": captured, "artist_id": t["artist_id"],
              "track_id": t["track_id"], "track_name": t["track_name"],
@@ -336,6 +387,9 @@ def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None):
 
     ok = sum(1 for r in snap if r["status"] == "ok")
     failed = sum(1 for r in snap if r["status"] == "failed")
+    m.update(snapshots=len(snap), ok=ok, failed=failed, hidden=len(snap) - ok - failed)
+    if out_dir:
+        (Path(out_dir) / "metrics.json").write_text(json.dumps(m, indent=1))
     print(f"{day}: {ok} ok, {len(snap) - ok - failed} hidden, {failed} failed, {len(snap)} tracks")
     # Fail the job if most tracks failed, so GitHub emails you.
     return 1 if snap and failed > len(snap) / 2 else 0
@@ -349,10 +403,11 @@ def main(argv=None):
     p.add_argument("--shard", type=int, default=0, help="this shard, counted from 0")
     p.add_argument("--shards", type=int, default=1)
     p.add_argument("--out", help="write parts here for tracker.merge")
+    p.add_argument("--all-songs", action="store_true", help="test: track every artist's whole catalogue")
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     return run(discover=not a.no_discover, limit=a.limit, pace=a.pace,
-               shard=a.shard, shards=a.shards, out_dir=a.out)
+               shard=a.shard, shards=a.shards, out_dir=a.out, all_songs=a.all_songs)
 
 
 if __name__ == "__main__":

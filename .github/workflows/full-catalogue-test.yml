@@ -1,0 +1,75 @@
+name: Full catalogue test
+
+# Manual test: snapshot every song of every tracked artist, with timing
+# metrics. Results go to the test/full-catalogue branch, never to main's data.
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: "Parallel jobs (must match the shard list)"
+        default: "9"
+      shard_list:
+        description: "JSON list 0..shards-1"
+        default: "[0,1,2,3,4,5,6,7,8]"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: full-catalogue-test
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shard_list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Snapshot whole catalogues (shard ${{ matrix.shard }})
+        run: python -m tracker.snapshot --all-songs --shard ${{ matrix.shard }} --shards ${{ inputs.shards }} --out part
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: part-${{ matrix.shard }}
+          path: part/
+          retention-days: 7
+
+  summarize:
+    needs: snapshot
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Job timings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs \
+            --jq '[.jobs[] | {name, conclusion, started_at, completed_at, steps: [.steps[] | {name, started_at, completed_at}]}]' > jobs.json
+      - name: Summarize and commit to test branch
+        run: |
+          python tools/summarize_test.py parts "test-results/${{ github.run_id }}" jobs.json
+          git config user.name "chrts-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B test/full-catalogue
+          git add "test-results/${{ github.run_id }}"
+          git commit -m "Full catalogue test ${{ github.run_id }}"
+          git push -f origin test/full-catalogue
