@@ -125,7 +125,6 @@
 2ULmN0vpneRB2nLApzfbu4  auto   # Yodda
 2E5fbJVEB5KqonDN0zsb4F  auto   # Young Gwala (Review needed: profile has 0 monthly listeners)
 4HT1TOJs3QffsWsU8NMGiH  auto   # YUNG 22
-# Not matched on Spotify yet: Purple, RZE
 
 # chrts admin registry (194 artists), added 6 Dec 2026
 2RKdw2GauRzRwxTvOZ40By  auto   # Ankita Pun
@@ -185,5 +184,18 @@
 4UXEQXjT6nw4QXNSf3pipb  auto   # KAAJI
 3vRyUjenqANAnc6MdIx5Ip  auto   # Wild Martin
 3pqAa1eRysQvFLlRSC2OYx  auto   # CP King
-# Not matched on Spotify: Yung Deman, Njay, B'mol Magar, Shuprim Magar, Bajra, Topi, kalodin, FLOCKA UNIK, KTMWEST, GOli, KALU MAN, Aman, saturn, What The Funk, Yatri, The Unsaid, Shadow G
 # Tracking disabled in chrts: 8848
+
+# Spotify links added manually by Sandesh, 6 Dec 2026
+3JCL5GixfCiO16yA1RflBw  auto   # Purple
+3pI944Ysb5tglDmXV7fJRf  auto   # RZE
+20T56mZGG7IxGZZLqqRSC4  auto   # Njay
+47XxrWlJLFs1rTjyNXmrMq  auto   # Shuprim Magar
+6IDhZtnof66nF4sxTpBYN5  auto   # GOli
+7jGHWQWO0UcPNnbqGfp65w  auto   # saturn
+2cBHuKp758IpvvgTOP57Xq  auto   # Shadow G
+6nMP1uZof6vok87dhgzbsU  auto   # B'mol Magar
+0SHER7sbosArqgIsR1iFkv  auto   # Topi
+61z9tM4HHCkB8dOKmQBYSV  auto   # What The Funk
+6Nn2TYSJ6ZsieYooZ9VJXf  auto   # The Unsaid
+# No Spotify profile (confirmed by Sandesh): Yung Deman, FLOCKA UNIK, KTMWEST, KALU MAN, Aman, Bajra, kalodin, Yatri
