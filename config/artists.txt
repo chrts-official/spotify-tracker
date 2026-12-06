@@ -126,3 +126,64 @@
 2E5fbJVEB5KqonDN0zsb4F  auto   # Young Gwala (Review needed: profile has 0 monthly listeners)
 4HT1TOJs3QffsWsU8NMGiH  auto   # YUNG 22
 # Not matched on Spotify yet: Purple, RZE
+
+# chrts admin registry (194 artists), added 6 Dec 2026
+2RKdw2GauRzRwxTvOZ40By  auto   # Ankita Pun
+4quuq1EIlqPq7KbpGIIXwk  auto   # Astha Tamang (Review needed: profile has only 2 listeners)
+1whEE9AMy6iIUX8wtrTHen  auto   # Ease Is Easy
+3vHDtlkTlIk66YW2pQYrCf  auto   # Naresh MC
+1wphjHHufZzl7xRRKlaMCD  auto   # Amit Thapa
+7uJxbPwUNruHrO2RlcHwyk  auto   # Chakachak
+0MxwwBSUbkRZnDPtin34Lj  auto   # Bhupu Pandey
+4huUu5WyfxVhQLKTQNiLHv  auto   # Lomous Ghising
+56TbL8NNWRCaD5M3lc4bMd  auto   # Ratan Devkota
+6IvCT1S0QuInFPBqngaStz  auto   # Sugam Rai
+2mkyW1mdjE94TEZHPiIk4g  auto   # Sabdakar
+7MoiK9F3vVwSc9B1APe51K  auto   # JOJO RAKA
+7rB8PedDqKiiVMjYbiGECa  auto   # Sarvanash
+420EdMapeKROx7n0mLa8OF  auto   # Young Rden (Review needed: matched to 'Rden' (songs with Praz Khanal))
+2efvvORGSnxRAxM6cGjS8f  auto   # Hukke (Matched to 'Hukke Official' (MAICHYANG with Krizn, Lil Norzza))
+5pQkYs6sSWfiCHSdYu0YgK  auto   # Eman Lama (Review needed: two 'Eman Lama' profiles on Spotify)
+2aLYOpGUYUr4sRrxvjTUNa  auto   # Kath ko Dhun
+4y4CNS1w4o7XGRggvapdL0  auto   # CKARI (Review needed: profile has only 13 listeners)
+6iR0O6mKWmiatf8TdeIfnr  auto   # MOKSHYA MAN
+3rwUqkIJ7QLXQzW4K1zGex  auto   # SKINNBONESS
+63cvl4IU1fO1sfOn4sFAkh  auto   # scaration
+2tCAlzz6WAxIqSUF71N2QI  auto   # Prabhat Bishwa Karma
+4p3qaJBwq6vAQ2wBlGHqmL  auto   # Jotma
+6yP8t9WcqtgkxLw7d7878O  auto   # Suvam Gurung
+5mSOWG90OGM661qv9wB5xm  auto   # snzvgrg
+0MPj4v0XiTFMG02xAWExUb  auto   # Nishant Doarj
+6GHU66gXOLxOKv1XURhhTV  auto   # Nemey Youngin
+1lN9l65bGVHJpi5UWolinA  auto   # Saugat Hamal
+2j7LieZQfrENk6tixPZ4j3  auto   # Dinesh Upadhyay
+48OBE6eNoZhiLlgcN9moup  auto   # Amit Jung
+0VPV8MMSWOdDnGMXsZbVGt  auto   # Retroverts
+62Ujz0oLDGwmgKuYBOaxy4  auto   # The Firantee
+6cZSkog9HTyVyPBhDxAHTF  auto   # Yash Kumar
+5TTNifcVhhifGRDt1CuwWx  auto   # Chakra Bam
+5KCKsMfD1XJqRct9nT22Kq  auto   # Karan Bhatta
+7D5wAut9o7fIw89HC6JSoR  auto   # Rijan Dangi
+1pVsNqM26n1zpRF1Hm7jmr  auto   # Chowk Ko Kta Haru
+6eivFbcBZP8m0FHXJa9y9T  auto   # Karan Pariyar (Review needed: three 'Karan Pariyar' profiles; picked the one with film songs)
+3lVjPNVSxQxVAp8XPF3nJi  auto   # Bizen (Matched via credit on 'Laijau Hai Timro Ghar')
+1QKrJOz7dc2VzHfkzwDIYq  auto   # Lil Thug (Review needed: only song found is 'Future Sounds')
+7hYNxItHMXHqWW7z8dwJOT  auto   # Brisky (Matched via credit on 'INSOMNIA')
+6Th2v3Jqk9F6iebwbUDRcI  auto   # TAIRAY
+1xVp8WZI3DNfj5Ep5M8IAm  auto   # Deepika Byambu Magar (Spelled 'Deepika Bayambu Magar' on Spotify)
+5dD7OffChxQLMkhYwnFMW5  auto   # Jhuma Limbu
+7DvqPM8wnJJs2zVcgyXECM  auto   # The Hulaki
+7aCBssQdU8ZEhrqyqPpOLr  auto   # Bijen
+6nd5VuJ2EqTrDb86713vs0  auto   # vibyn
+72bz5qhsEHDQIWGmuF1bUS  auto   # 10HAA
+14NMAknBuLdnwbdH7p2qcW  auto   # Viber Saimon
+0qZxdyeTO4GzVJlqG1GkoY  auto   # Bibash Jk
+0gTPLPuJTQxtB0hN6KMW8n  auto   # OMG SPARK
+3ZQ8eptBSRv3RIFE6tBpNV  auto   # DJ Bishow
+0mlBoi0r6oPj1t9sXMUttz  auto   # VaZra
+49bU5rbiaawRB0MnzPdfJ1  auto   # Proskii (Review needed: two 'Proskii' profiles on Spotify)
+4UXEQXjT6nw4QXNSf3pipb  auto   # KAAJI
+3vRyUjenqANAnc6MdIx5Ip  auto   # Wild Martin
+3pqAa1eRysQvFLlRSC2OYx  auto   # CP King
+# Not matched on Spotify: Yung Deman, Njay, B'mol Magar, Shuprim Magar, Bajra, Topi, kalodin, FLOCKA UNIK, KTMWEST, GOli, KALU MAN, Aman, saturn, What The Funk, Yatri, The Unsaid, Shadow G
+# Tracking disabled in chrts: 8848

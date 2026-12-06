@@ -26,7 +26,7 @@ class TestSelect(unittest.TestCase):
     def test_config_parses(self):
         artists = load_artists()
         self.assertEqual(artists["3Z3yPo3SbczpDs4FpY9ixA"], "auto")
-        self.assertEqual(len(artists), 117)
+        self.assertEqual(len(artists), 174)
 
 
 class TestChartSongs(unittest.TestCase):

@@ -243,11 +243,18 @@ class Browser:
         return out
 
 
-def run(discover=True, limit=None, pace=1.0):
+def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None):
+    """Snapshot all artists, or one shard of them (artist i goes to shard i % shards).
+
+    With out_dir, write this run's parts there (snapshot.csv, tracks.csv,
+    artists.csv) for tracker.merge to combine; otherwise write data/ directly.
+    """
     now = datetime.now(timezone.utc)
     day = now.astimezone(NPT).date().isoformat()
     captured = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    artists = load_artists()
+    all_artists = load_artists()
+    artists = {k: v for i, (k, v) in enumerate(all_artists.items()) if i % shards == shard}
+    log.info("shard %d/%d: %d of %d artists", shard + 1, shards, len(artists), len(all_artists))
 
     tracks_path = DATA / "tracks.csv"
     tracks = {r["track_id"]: r for r in read_csv(tracks_path)}
@@ -289,8 +296,8 @@ def run(discover=True, limit=None, pace=1.0):
         todo = [t for t in tracks.values() if t["artist_id"] in artists]
         # Chart songs are always tracked, even when Spotify has them on another
         # artist's profile (labelled with the chrts artist + a review note).
-        chart = load_chart_songs()
-        have = {t["track_id"] for t in todo}
+        chart = load_chart_songs() if shard == 0 else {}
+        have = {t["track_id"] for t in tracks.values() if t["artist_id"] in all_artists}
         for tid, c in chart.items():
             if tid not in have:
                 todo.append({"track_id": tid, "track_name": c["spotify_title"], "artist_id": ""})
@@ -315,9 +322,17 @@ def run(discover=True, limit=None, pace=1.0):
              "chrts_artist": chart.get(t["track_id"], {}).get("chrts_artist", ""),
              "chart_song": chart.get(t["track_id"], {}).get("chart_song", ""),
              "review_note": chart.get(t["track_id"], {}).get("review_note", "")} for t in todo]
-    write_csv(tracks_path, TRACK_FIELDS, sorted(tracks.values(), key=lambda r: (r["artist_id"], r["first_seen"], r["track_name"])))
-    write_csv(DATA / "snapshots" / f"{day}.csv", SNAP_FIELDS, snap)
-    write_csv(DATA / "artists.csv", ARTIST_FIELDS, artist_rows)
+    order = lambda r: (r["artist_id"], r["first_seen"], r["track_name"])
+    if out_dir:
+        out = Path(out_dir)
+        write_csv(out / "snapshot.csv", SNAP_FIELDS, snap)
+        write_csv(out / "tracks.csv", TRACK_FIELDS,
+                  sorted((t for t in tracks.values() if t["artist_id"] in artists), key=order))
+        write_csv(out / "artists.csv", ARTIST_FIELDS, [r for r in artist_rows if r["snapshot_date"] == day])
+    else:
+        write_csv(tracks_path, TRACK_FIELDS, sorted(tracks.values(), key=order))
+        write_csv(DATA / "snapshots" / f"{day}.csv", SNAP_FIELDS, snap)
+        write_csv(DATA / "artists.csv", ARTIST_FIELDS, artist_rows)
 
     ok = sum(1 for r in snap if r["status"] == "ok")
     failed = sum(1 for r in snap if r["status"] == "failed")
@@ -331,9 +346,13 @@ def main(argv=None):
     p.add_argument("--no-discover", action="store_true")
     p.add_argument("--limit", type=int)
     p.add_argument("--pace", type=float, default=0.4)
+    p.add_argument("--shard", type=int, default=0, help="this shard, counted from 0")
+    p.add_argument("--shards", type=int, default=1)
+    p.add_argument("--out", help="write parts here for tracker.merge")
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    return run(discover=not a.no_discover, limit=a.limit, pace=a.pace)
+    return run(discover=not a.no_discover, limit=a.limit, pace=a.pace,
+               shard=a.shard, shards=a.shards, out_dir=a.out)
 
 
 if __name__ == "__main__":

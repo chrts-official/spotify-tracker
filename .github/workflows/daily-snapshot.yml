@@ -16,14 +16,15 @@ concurrency:
 
 env:
   END_DATE: "2027-01-05"     # one-month test; scheduled runs after this date do nothing
+  SHARDS: "3"                # artists are split across this many parallel jobs
 
 jobs:
-  snapshot:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    outputs:
+      run: ${{ steps.window.outputs.run }}
     steps:
       - uses: actions/checkout@v4
-
       - name: Check test window
         id: window
         run: |
@@ -37,31 +38,53 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
+  snapshot:
+    needs: check
+    if: needs.check.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]     # keep in step with SHARDS
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        if: steps.window.outputs.run == 'true'
         with:
           python-version: "3.12"
-
       - name: Install
-        if: steps.window.outputs.run == 'true'
         run: |
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
-
       - name: Tests
-        if: steps.window.outputs.run == 'true'
+        if: matrix.shard == 0
         run: python -m unittest discover -s tests -v
+      - name: Take snapshot (shard ${{ matrix.shard }})
+        run: python -m tracker.snapshot --shard ${{ matrix.shard }} --shards $SHARDS --out part
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: part-${{ matrix.shard }}
+          path: part/
+          retention-days: 7
 
-      - name: Take snapshot
-        if: steps.window.outputs.run == 'true'
-        run: python -m tracker.snapshot
-
-      - name: Build daily streams report
-        if: ${{ !cancelled() && steps.window.outputs.run == 'true' }}
-        run: python -m tracker.report
-
+  merge:
+    needs: [check, snapshot]
+    if: ${{ !cancelled() && needs.check.outputs.run == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Merge parts and build report
+        run: |
+          python -m tracker.merge parts/part-*
+          python -m tracker.report
       - name: Commit data
-        if: ${{ !cancelled() && steps.window.outputs.run == 'true' }}
         run: |
           git config user.name "chrts-tracker-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

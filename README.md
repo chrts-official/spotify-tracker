@@ -37,6 +37,10 @@ Once a song is tracked it stays tracked, even if it later drops out of the top 1
 
 Chart songs are tracked every day on top of each artist's own songs. In the snapshots they carry `chrts_artist`, `chart_song` and `review_note`. When the charts change, update this file.
 
+## Parallel jobs
+
+The artists are split across 3 parallel jobs (`SHARDS` in the workflow), so a run of about 170 artists finishes well within GitHub's time limit. A final job (`tracker/merge.py`) combines their results into `data/` and commits them.
+
 ## Run manually
 
 GitHub → **Actions** → **Daily Spotify snapshot** → **Run workflow**.
