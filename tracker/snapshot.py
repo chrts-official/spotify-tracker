@@ -48,13 +48,15 @@ async () => {
 """
 
 COLLECT_LINKS_JS = """
-async (kind) => {
+async ([kind, max]) => {
   const seen = new Map();
   const nodes = [...document.querySelectorAll('[data-overlayscrollbars-viewport], .main-view-container__scroll-node')];
   nodes.forEach(e => e.scrollTop = 0);
   await new Promise(r => setTimeout(r, 800));
   let still = 0, last = -1;
-  for (let i = 0; i < 300 && still < 12; i++) {
+  // Scroll until nothing new loads for ~3 s, or until more than `max` links
+  // are known. The old fixed 300-scroll cap cut off the biggest catalogues.
+  for (let i = 0; i < 2000 && still < 12 && !(max && seen.size > max); i++) {
     document.querySelectorAll(`main a[href*="/${kind}/"]`).forEach(a => {
       const id = a.getAttribute('href').split('?')[0].split(`/${kind}/`)[1];
       const name = a.innerText.trim();
@@ -241,10 +243,10 @@ class Browser:
             dispatchEvent(new PopStateEvent('popstate'));
         }""", artist_id)
         self.page.wait_for_timeout(5000)
-        tracks = self.page.evaluate(COLLECT_LINKS_JS, "track")
+        tracks = self.page.evaluate(COLLECT_LINKS_JS, ["track", max_tracks])
         if tracks:
             return tracks
-        albums = self.page.evaluate(COLLECT_LINKS_JS, "album")
+        albums = self.page.evaluate(COLLECT_LINKS_JS, ["album", None])
         log.info("discography shows %d releases", len(albums))
         seen, out = set(), []
         for album_id, _ in albums:
