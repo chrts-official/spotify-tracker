@@ -265,8 +265,14 @@ def _pct(xs, q):
     return round(xs[min(len(xs) - 1, int(q * len(xs)))], 2) if xs else None
 
 
-def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None, all_songs=False):
+def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None, all_songs=False,
+        plan=None):
     """Snapshot all artists, or one shard of them (artist i goes to shard i % shards).
+
+    With a plan (tracker.plan), work is balanced by song instead: this job finds
+    the songs of the artists the plan gives it, and reads the play counts of the
+    songs the plan gives it, whoever's they are. Songs that are new since the
+    plan was made are read by the job that found them.
 
     With out_dir, write this run's parts there (snapshot.csv, tracks.csv,
     artists.csv) for tracker.merge to combine; otherwise write data/ directly.
@@ -275,18 +281,34 @@ def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None, al
     day = now.astimezone(NPT).date().isoformat()
     captured = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     all_artists = load_artists()
-    artists = {k: v for i, (k, v) in enumerate(all_artists.items()) if i % shards == shard}
-    log.info("shard %d/%d: %d of %d artists", shard + 1, shards, len(artists), len(all_artists))
+    if plan:
+        artists = {k: v for k, v in all_artists.items() if plan["discover"].get(k) == shard}
+        reads = plan["reads"]
+        mine = {tid for tid, r in reads.items() if r[0] == shard}
+        log.info("shard %d/%d (by song): %d of %d artists to find, %d songs planned",
+                 shard + 1, shards, len(artists), len(all_artists), len(mine))
+    else:
+        artists = {k: v for i, (k, v) in enumerate(all_artists.items()) if i % shards == shard}
+        log.info("shard %d/%d: %d of %d artists", shard + 1, shards, len(artists), len(all_artists))
 
     if all_songs:
         # Test mode: every artist's whole catalogue, whatever artists.txt says.
         artists = {k: "full" for k in artists}
     m = {"shard": shard, "shards": shards, "artists": len(artists), "all_songs": all_songs,
+         "balance": "song" if plan else "artist",
          "pace": pace, "artist_page_s": 0.0, "discovery_s": 0.0, "tracks_found": 0,
          "discovery_failed": 0, "per_artist": []}
     t_start = time.time()
     tracks_path = DATA / "tracks.csv"
     tracks = {r["track_id"]: r for r in read_csv(tracks_path)}
+    if plan:
+        # Songs planned for this job that tracks.csv doesn't know yet (e.g. a
+        # full-catalogue run planned from the last full-catalogue snapshot).
+        for tid in mine:
+            if tid not in tracks:
+                _, a, name = reads[tid]
+                tracks[tid] = {"track_id": tid, "track_name": name, "artist_id": a,
+                               "first_seen": day, "reason": "all"}
     artist_rows = [r for r in read_csv(DATA / "artists.csv") if r["snapshot_date"] != day]
 
     with Browser() as b:
@@ -332,7 +354,12 @@ def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None, al
                                     "discovery_s": round(time.time() - td, 1)})
         m["discovery_phase_s"] = round(time.time() - t_start - m["browser_start_s"], 1)
 
-        todo = [t for t in tracks.values() if t["artist_id"] in artists]
+        if plan:
+            todo = [t for t in tracks.values()
+                    if t["track_id"] in mine or (t["track_id"] not in reads and t["artist_id"] in artists)]
+            m["planned_reads"], m["new_reads"] = len(mine), len(todo) - len(mine)
+        else:
+            todo = [t for t in tracks.values() if t["artist_id"] in artists]
         # Chart songs are always tracked, even when Spotify has them on another
         # artist's profile (labelled with the chrts artist + a review note).
         chart = load_chart_songs() if shard == 0 else {}
@@ -379,6 +406,8 @@ def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None, al
     if out_dir:
         out = Path(out_dir)
         write_csv(out / "snapshot.csv", SNAP_FIELDS, snap)
+        # Each artist's tracks are written by the job that found its songs, so
+        # tracker.merge sees exactly one owner per artist.
         write_csv(out / "tracks.csv", TRACK_FIELDS,
                   sorted((t for t in tracks.values() if t["artist_id"] in artists), key=order))
         write_csv(out / "artists.csv", ARTIST_FIELDS, [r for r in artist_rows if r["snapshot_date"] == day])
@@ -406,10 +435,12 @@ def main(argv=None):
     p.add_argument("--shards", type=int, default=1)
     p.add_argument("--out", help="write parts here for tracker.merge")
     p.add_argument("--all-songs", action="store_true", help="test: track every artist's whole catalogue")
+    p.add_argument("--plan", help="plan.json from tracker.plan: balance jobs by song")
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     return run(discover=not a.no_discover, limit=a.limit, pace=a.pace,
-               shard=a.shard, shards=a.shards, out_dir=a.out, all_songs=a.all_songs)
+               shard=a.shard, shards=a.shards, out_dir=a.out, all_songs=a.all_songs,
+               plan=json.loads(Path(a.plan).read_text()) if a.plan else None)
 
 
 if __name__ == "__main__":

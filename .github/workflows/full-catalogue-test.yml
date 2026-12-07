@@ -1,33 +1,67 @@
-name: Full catalogue test
+name: Full catalogue snapshot
 
-# Manual test: snapshot every song of every tracked artist, with timing
-# metrics. Results go to the test/full-catalogue branch, never to main's data.
+# Every song of every tracked artist, with timing metrics.
+# - Scheduled: weekly at Friday 00:00 Nepal time (Thursday 18:15 UTC), the same
+#   boundary the YouTube chart uses. The snapshot and its growth against the
+#   previous one are committed to main under data/full-catalogue/.
+# - Manual (workflow_dispatch): a test. Results go to the test/full-catalogue
+#   branch only; main is not touched.
 on:
+  schedule:
+    - cron: "15 18 * * 4"
   workflow_dispatch:
     inputs:
       shards:
         description: "Parallel jobs (must match the shard list)"
-        default: "9"
+        default: "12"
       shard_list:
         description: "JSON list 0..shards-1"
-        default: "[0,1,2,3,4,5,6,7,8]"
+        default: "[0,1,2,3,4,5,6,7,8,9,10,11]"
+      balance:
+        description: "song = balance jobs by song count (default); artist = old split by artist position (fallback)"
+        default: "song"
 
 permissions:
   contents: write
   actions: read
 
 concurrency:
-  group: full-catalogue-test
+  group: full-catalogue
   cancel-in-progress: false
 
+env:
+  SHARDS: ${{ inputs.shards || '12' }}
+  BALANCE: ${{ inputs.balance || 'song' }}
+
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Plan (balance by song)
+        run: |
+          if [ "$BALANCE" = song ]; then
+            python -m tracker.plan --shards "$SHARDS" --all-songs --out plan.json
+          else
+            echo '{}' > plan.json
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: plan.json
+          retention-days: 7
+
   snapshot:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(inputs.shard_list) }}
+        shard: ${{ fromJSON(inputs.shard_list || '[0,1,2,3,4,5,6,7,8,9,10,11]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,8 +71,14 @@ jobs:
         run: |
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
-      - name: Snapshot whole catalogues (shard ${{ matrix.shard }})
-        run: python -m tracker.snapshot --all-songs --shard ${{ matrix.shard }} --shards ${{ inputs.shards }} --out part
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+      - name: Snapshot whole catalogues (shard ${{ matrix.shard }}, balance ${{ env.BALANCE }})
+        run: |
+          PLAN=""
+          if [ "$BALANCE" = song ]; then PLAN="--plan plan.json"; fi
+          python -m tracker.snapshot --all-songs --shard ${{ matrix.shard }} --shards "$SHARDS" $PLAN --out part
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
@@ -58,18 +98,40 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: parts
+          pattern: part-*
       - name: Job timings
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs \
             --jq '[.jobs[] | {name, conclusion, started_at, completed_at, steps: [.steps[] | {name, started_at, completed_at}]}]' > jobs.json
-      - name: Summarize and commit to test branch
+      - name: Summarize
+        run: python tools/summarize_test.py parts "test-results/${{ github.run_id }}" jobs.json
+      - name: Save weekly snapshot and growth to main
+        if: ${{ github.event_name == 'schedule' }}
         run: |
-          python tools/summarize_test.py parts "test-results/${{ github.run_id }}" jobs.json
+          set -e
+          git config user.name "chrts-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          CUR=test-results/${{ github.run_id }}/snapshot.csv
+          DAY=$(sed -n '2p' "$CUR" | cut -d, -f1)
+          PREV=$(ls data/full-catalogue/20*.csv | grep -v "/$DAY.csv" | sort | tail -1)
+          cp "$CUR" "data/full-catalogue/$DAY.csv"
+          cp "test-results/${{ github.run_id }}/summary.json" "data/full-catalogue/$DAY-run.json"
+          python tools/compare_full.py "$PREV" "data/full-catalogue/$DAY.csv" "data/full-catalogue/growth-$DAY.csv"
+          git add data/full-catalogue
+          git commit -m "Full-catalogue snapshot $DAY (run ${{ github.run_id }})"
+          # The daily snapshot commits around the same time: rebase and retry.
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 20
+          done
+      - name: Save test results to test branch
+        if: ${{ github.event_name != 'schedule' }}
+        run: |
           git config user.name "chrts-tracker-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B test/full-catalogue
           git add "test-results/${{ github.run_id }}"
-          git commit -m "Full catalogue test ${{ github.run_id }}"
+          git commit -m "Full catalogue test ${{ github.run_id }} (balance $BALANCE)"
           git push -f origin test/full-catalogue
