@@ -650,6 +650,7 @@ track_id,track_name,artist_id,first_seen,reason
 6Q8xACDpP5NCT51ys41k64,Ukali Jada,1eU31MQ87dnzygk0YkP37v,2026-12-06,popular
 4nRk57jpBy9ybVIpIYm92j,Upanam,1eU31MQ87dnzygk0YkP37v,2026-12-06,latest
 7fvQUa4NL44wq5cU6ATxDh,Sagarsari Chokho Maya,1eU31MQ87dnzygk0YkP37v,2026-12-08,popular
+2TmRzKOlW9bavlGqk8bY4r,Yo Juni Ta Ke,1eU31MQ87dnzygk0YkP37v,2026-12-09,popular
 08o6OWIYPDNb3yxmf1Bp5g,Dukha Diyerata Sabai,1fzFGucHkW9lOqVPSrKz7q,2026-12-06,latest
 2ZF1vvsb0GSy6FLVoImOEG,Hamro Maya,1fzFGucHkW9lOqVPSrKz7q,2026-12-06,latest
 0SjY0HtFnUCYkugBHiA0f3,Jeevan Mero,1fzFGucHkW9lOqVPSrKz7q,2026-12-06,latest
@@ -832,6 +833,8 @@ track_id,track_name,artist_id,first_seen,reason
 0kb8EImQZiwFmfwHxCK7jC,Maya Bho Birano,1xVp8WZI3DNfj5Ep5M8IAm,2026-12-06,popular
 03CvdGS9sXazPUqmo0uR5C,Rupako Bardan,1xVp8WZI3DNfj5Ep5M8IAm,2026-12-06,popular
 2obwOWpJqsX8RIVh7HEEcS,Sita Ram,1xVp8WZI3DNfj5Ep5M8IAm,2026-12-06,latest
+3pbKbSTiU0EttlYxqmAako,Rupaile Deshai Khani Chha,1xVp8WZI3DNfj5Ep5M8IAm,2026-12-09,latest
+16gUnZp20A1kduUyZjaRvN,Yaspaliko Dashain Ra Tiharma,1xVp8WZI3DNfj5Ep5M8IAm,2026-12-09,latest
 7cNJNpzv5kLUoNS78nqe07,50 Cent,20YBOyvKkIXm0gpMI1cVbN,2026-12-05,latest
 0hRQVp0R26s43g1f5g3raq,BIG 24,20YBOyvKkIXm0gpMI1cVbN,2026-12-05,latest
 3qD26BUKbB94nteEM9YEgL,DRUG ADDICT,20YBOyvKkIXm0gpMI1cVbN,2026-12-05,popular
@@ -1038,6 +1041,7 @@ track_id,track_name,artist_id,first_seen,reason
 1I8K7KAUPUlBlH0rWFZgar,Timi Bhayera,2lb1yLe9iV16FKpCJ6R2pL,2026-12-06,all
 3nPKbfSb4zDpcuVGHAmKxR,Timi Bhayera,2lb1yLe9iV16FKpCJ6R2pL,2026-12-06,all
 3TvUJsHop1eh1Z1TlvTe7u,Timrai Lagi,2lb1yLe9iV16FKpCJ6R2pL,2026-12-06,all
+3BXfVyQFg4WVAPfMJk7mZN,Timrai Lagi,2lb1yLe9iV16FKpCJ6R2pL,2026-12-09,all
 62zj0bNHhNaOr2XH2wjEHP,Aija Jindagi sangai basi chiya khaau,2mkyW1mdjE94TEZHPiIk4g,2026-12-06,all
 3BxRGI3FZH4FeFGG7tWssx,Baki Nahola,2mkyW1mdjE94TEZHPiIk4g,2026-12-06,all
 1aVABs7LCijmCCKzicVN4D,Harai Rachu Ma,2mkyW1mdjE94TEZHPiIk4g,2026-12-06,all
@@ -1161,6 +1165,8 @@ track_id,track_name,artist_id,first_seen,reason
 1S97HjIYYaW6k2rzh5r8Yr,Timro Najarle,2yCX1Fy9mf2hkzeTmE3k1X,2026-12-06,popular
 43AIWRgALA4WXbNVCQ4vbW,Chyangba Dai,2yCX1Fy9mf2hkzeTmE3k1X,2026-12-08,latest
 7gapV5679CXE0ylgHT5Try,Praya,2yCX1Fy9mf2hkzeTmE3k1X,2026-12-08,latest
+6UPNzEnUuooLBvoJIwoB3g,Lukna Deu,2yCX1Fy9mf2hkzeTmE3k1X,2026-12-09,latest
+5myx9FxV3QwDVP4ou8yVpP,Timro Najarle,2yCX1Fy9mf2hkzeTmE3k1X,2026-12-09,latest
 3drpZ5HqAROqo2mKdIJvRT,3AM,31yppmq1h1mPRzmXgmNKlI,2026-12-05,all
 0LpDchxennKW8l3sehUHlC,AJAVOLI,31yppmq1h1mPRzmXgmNKlI,2026-12-05,all
 1SGkPm58oBsoe8gfDRxQvv,All Eyes On Me,31yppmq1h1mPRzmXgmNKlI,2026-12-05,all
@@ -1361,6 +1367,7 @@ track_id,track_name,artist_id,first_seen,reason
 7iaZ73shkcIwSrJXIOxsl4,SNAKE - Radio Edit,3TcNMsKuZUc40MEFsKt3v1,2026-12-06,all
 5VUbbQtZt1lHpHyqJDhSg8,SWAG FLU,3TcNMsKuZUc40MEFsKt3v1,2026-12-06,all
 4SbxHIPURlhFixdENrc9Al,Twerk,3TcNMsKuZUc40MEFsKt3v1,2026-12-06,all
+4DNHHRNbIxuk6Lr8GhKOuE,ANNA,3TcNMsKuZUc40MEFsKt3v1,2026-12-09,all
 0l4J0ItMJu5RViPqZFthLm,AMSTERDAM,3Z3yPo3SbczpDs4FpY9ixA,2026-12-05,popular
 0C3hlM0cloKQKzke9lY5jU,BINDAS,3Z3yPo3SbczpDs4FpY9ixA,2026-12-05,popular
 12wjwKR7hXHVtqGI1crp73,BINDAS X SAAL KO PAAT - REMIX,3Z3yPo3SbczpDs4FpY9ixA,2026-12-05,latest
@@ -1746,6 +1753,10 @@ track_id,track_name,artist_id,first_seen,reason
 7fkpUD8GuARDOPmkT5qT8T,NAPAUNE MAYA,4HT1TOJs3QffsWsU8NMGiH,2026-12-06,all
 4g1axDVwmgvPjWocg5oXcb,PRAHAAR,4HT1TOJs3QffsWsU8NMGiH,2026-12-06,all
 10VNEhAzoOUCAFf0vK44PP,Sirful,4HT1TOJs3QffsWsU8NMGiH,2026-12-06,all
+7yNBjS06Az49bHF4qbpilA,Jana Nadeu,4HT1TOJs3QffsWsU8NMGiH,2026-12-09,all
+2CjgjhdSt4oTqxSgKR7BZp,Khai k,4HT1TOJs3QffsWsU8NMGiH,2026-12-09,all
+6zwrnKaxn4vnqa0N5iLzBC,Khusi Remix,4HT1TOJs3QffsWsU8NMGiH,2026-12-09,all
+0XkqZEpMIibKMrJh7LCv44,Korbari,4HT1TOJs3QffsWsU8NMGiH,2026-12-09,all
 2VoG7WtVBsJDEJLqeVRJlq,Bujhana Malai (The Song Of Kaji),4JDWG0j8Lfo8vG9EInupwJ,2026-12-06,latest
 5KH9HuSRdqjf1wajH1b5Iy,Chari Basyo,4JDWG0j8Lfo8vG9EInupwJ,2026-12-06,popular
 5wFwQHOFpNQq70C5az1XBC,Feri Jaalma - From Feri Resham Filili,4JDWG0j8Lfo8vG9EInupwJ,2026-12-06,popular
@@ -1782,6 +1793,7 @@ track_id,track_name,artist_id,first_seen,reason
 5gXjsf3eyc0uHlo2OusQ9Z,Maya Birani,4JjJ07nhLz0AXWG9ao8NBD,2026-12-06,all
 5GzfMfh98TmZjUYxPUI6SK,Nacha Firiri,4JjJ07nhLz0AXWG9ao8NBD,2026-12-06,all
 7IEnI6HWK7ST9nO4fCLvcQ,Taato Goli,4JjJ07nhLz0AXWG9ao8NBD,2026-12-06,all
+6o4MNVSBgHaJCaZ76LlImJ,"Juni Bhar (From ""Rammita Koo Pirati"")",4JjJ07nhLz0AXWG9ao8NBD,2026-12-09,all
 6AagCuKqeLnwlm844uF5q9,Aalu Pyaaj,4LZnOLFXHlPo74mgrPhX9H,2026-12-06,all
 16ImGPDXBQTY2gsfBVlJFU,Aaswaasan,4LZnOLFXHlPo74mgrPhX9H,2026-12-06,all
 4E4BiU7pGpVC3q7li7A1qj,Apthero Awastha,4LZnOLFXHlPo74mgrPhX9H,2026-12-06,all
@@ -1867,6 +1879,7 @@ track_id,track_name,artist_id,first_seen,reason
 3DUOMbWOhVjSqi8TFaNYWW,Sasuralima DJ Song,4XucIvxOYGw0zChrCi8nZQ,2026-12-06,latest
 2XRvjm2GTTBQXAfB9OF2am,Surkheta Bulbule Jaula,4XucIvxOYGw0zChrCi8nZQ,2026-12-06,popular
 3mR5BlYrrVtK5hkcwXoCyx,Tansen Ki Nani Le,4XucIvxOYGw0zChrCi8nZQ,2026-12-06,latest
+1xg4GCbgHHxiQtjNk4mqGx,Mero Maya Lagcha Lagdaina,4XucIvxOYGw0zChrCi8nZQ,2026-12-09,popular
 1HfopjWLiG2ci69Md1AdAo,Forever,4agubnRqj4q1dPR2wuUniV,2026-12-06,all
 1xsqR8ORFzVLH0rOV9nhi8,Forever - Sped Up Version,4agubnRqj4q1dPR2wuUniV,2026-12-06,all
 19MqZzHctHAsLqPqmMj54V,Maya,4agubnRqj4q1dPR2wuUniV,2026-12-06,all
@@ -2108,6 +2121,7 @@ track_id,track_name,artist_id,first_seen,reason
 3ajyNw7sUkhR0BinEyNUtN,Uff - Bengali Version,5R5EUMWsrYDt3ItavrP6C5,2026-12-05,latest
 2gBmaoJNsqx801LRglSq1P,Bhayena,5R5EUMWsrYDt3ItavrP6C5,2026-12-08,latest
 3rPCX54omquh9jduWmdnKW,"Kurirachu - From ""Tunnel-26""",5R5EUMWsrYDt3ItavrP6C5,2026-12-08,latest
+4aaQApWClPw8kfIY1TjlNc,Oh Na Na - Nepali Version,5R5EUMWsrYDt3ItavrP6C5,2026-12-09,popular
 4enDIlbbVj5ncUgvoV6dse,BadiMalika Maai (Bhajan),5TTNifcVhhifGRDt1CuwWx,2026-12-06,latest
 4JgehggROHDmnUR26RluG4,Bhan Saali Teri Didi Ka Chha,5TTNifcVhhifGRDt1CuwWx,2026-12-06,popular
 28IMu22iUvrh0GoSXesrUT,CHHAMKALI CHHAMCHHAM,5TTNifcVhhifGRDt1CuwWx,2026-12-06,popular
@@ -2227,6 +2241,7 @@ track_id,track_name,artist_id,first_seen,reason
 26NYc7gWADgty6jweEDDOb,TESAILE LAGE MA,60zUKn8VMbii4A5pr1d4QF,2026-12-06,all
 2PDofsigTFOEmtwKRImMR9,WALA,60zUKn8VMbii4A5pr1d4QF,2026-12-06,all
 77LT7XJqRVrmOzLbPNfTn1,freeverse 2.0,60zUKn8VMbii4A5pr1d4QF,2026-12-06,all
+2MR44BRzMcakuuGXZkSShq,Mumble Rapper,60zUKn8VMbii4A5pr1d4QF,2026-12-09,all
 6YnCEDHpcdtMc6LTdxVQ2N,Gaijatra,61z9tM4HHCkB8dOKmQBYSV,2026-12-07,all
 1wAe0UOyPXOuMI6XhiG2at,Kancha Dai ko Ganja Bari,61z9tM4HHCkB8dOKmQBYSV,2026-12-07,all
 3n9CGGqVjOxvJWS9OxdPj5,Phaplu Ko Jungle Ma,61z9tM4HHCkB8dOKmQBYSV,2026-12-07,all
@@ -2282,6 +2297,7 @@ track_id,track_name,artist_id,first_seen,reason
 6DuAeuBarAZX8StRPXuMMl,Sindur Potey,6GHU66gXOLxOKv1XURhhTV,2026-12-06,popular
 4jJ7YzMSfyu8d0wiuNR5ha,Skip That,6GHU66gXOLxOKv1XURhhTV,2026-12-06,latest
 7HV8y5OrRttXarzj2Vi5L8,Thundersound,6GHU66gXOLxOKv1XURhhTV,2026-12-06,popular
+7z31GGoQTJhwsJ0z6ABi5S,Money Flow,6GHU66gXOLxOKv1XURhhTV,2026-12-09,popular
 7Blbh1US88oNoJf2aniVc0,25,6IDhZtnof66nF4sxTpBYN5,2026-12-07,popular
 1G3OcP1cwGR6oQ3N4aa1pR,Anxiety,6IDhZtnof66nF4sxTpBYN5,2026-12-07,latest
 2n3NoiAwHcCLySyLMAPuBR,Basa Sangai,6IDhZtnof66nF4sxTpBYN5,2026-12-07,latest
