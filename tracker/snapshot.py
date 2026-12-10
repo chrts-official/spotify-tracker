@@ -7,7 +7,8 @@
 Writes:
   data/tracks.csv                     every known track (grows as new releases appear)
   data/snapshots/YYYY-MM-DD.csv       one row per track for that day
-  data/artists.csv                    one row per artist per day (monthly listeners)
+  data/artists.csv                    one row per artist per day (monthly listeners, followers)
+  data/artist_cities.csv              one row per artist per day per city (Spotify's top 5 cities)
 """
 import argparse
 import json
@@ -19,7 +20,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from .parse import monthly_listeners, track_playcount
+from .parse import followers, monthly_listeners, top_cities, track_playcount
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -31,7 +32,22 @@ FULL_LIMIT = 40   # "auto" artists with more tracks than this get top 10 popular
 TOP_N = 10
 SNAP_FIELDS = ["snapshot_date", "captured_at_utc", "artist_id", "track_id", "track_name", "playcount", "status",
                "chrts_artist", "chart_song", "review_note"]
-ARTIST_FIELDS = ["snapshot_date", "captured_at_utc", "artist_id", "artist_name", "monthly_listeners"]
+ARTIST_FIELDS = ["snapshot_date", "captured_at_utc", "artist_id", "artist_name", "monthly_listeners", "followers"]
+CITY_FIELDS = ["snapshot_date", "captured_at_utc", "artist_id", "artist_name", "rank", "city", "country", "listeners"]
+
+# Open the About dialog (the card that repeats "N monthly listeners" near the
+# bottom of the artist page). The dialog adds followers and the top 5 cities.
+ABOUT_JS = """
+() => {
+  const leaves = [...document.querySelectorAll('main *')].filter(e =>
+    e.children.length === 0 && /^[\\d,.\\s]+ monthly listeners$/i.test(e.textContent.trim()));
+  // The header line isn't clickable; the About card is a button.
+  const card = leaves.map(e => e.closest('button,[role=button]')).filter(Boolean).pop();
+  if (!card) return false;
+  card.click();
+  return true;
+}
+"""
 
 POPULAR_JS = """
 async () => {
@@ -205,8 +221,36 @@ class Browser:
                     popular = self.page.evaluate(POPULAR_JS)
                 except Exception:
                     popular = []
-                return name, ml, popular
-        return None, None, []
+                about = self.about(name)
+                return name, ml, popular, about
+        return None, None, [], {"followers": None, "cities": []}
+
+    def about(self, name):
+        """{"followers": int|None, "cities": [(city, country, listeners), ...]}
+
+        Spotify only lists cities for artists with enough listeners; smaller
+        artists get an empty list.
+        """
+        out = {"followers": None, "cities": []}
+        try:
+            # The About card renders a little after the header.
+            for _ in range(10):
+                if self.page.evaluate(ABOUT_JS):
+                    break
+                self.page.wait_for_timeout(500)
+            else:
+                return out
+            for _ in range(12):
+                self.page.wait_for_timeout(500)
+                txt = self.page.locator("body").inner_text(timeout=2000)
+                out["followers"] = followers(txt)
+                out["cities"] = top_cities(txt)
+                if out["followers"] is not None and out["cities"]:
+                    break
+            self.page.keyboard.press("Escape")
+        except Exception as e:
+            log.warning("about dialog failed for %s: %s", name, e)
+        return out
 
     def album_tracks(self, album_id):
         self.stats["album_pages"] += 1
@@ -310,17 +354,26 @@ def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None, al
                 tracks[tid] = {"track_id": tid, "track_name": name, "artist_id": a,
                                "first_seen": day, "reason": "all"}
     artist_rows = [r for r in read_csv(DATA / "artists.csv") if r["snapshot_date"] != day]
+    city_rows = [r for r in read_csv(DATA / "artist_cities.csv") if r["snapshot_date"] != day]
 
     with Browser() as b:
         m["browser_start_s"] = round(time.time() - t_start, 1)
         for artist_id, mode in artists.items():
             ta = time.time()
-            name, ml, popular = b.artist_info(artist_id)
+            name, ml, popular, about = b.artist_info(artist_id)
             m["artist_page_s"] += time.time() - ta
             td, found = time.time(), []
+            fol = about["followers"]
             artist_rows.append({"snapshot_date": day, "captured_at_utc": captured, "artist_id": artist_id,
-                                "artist_name": name or "", "monthly_listeners": ml if ml is not None else ""})
-            log.info("artist %s (%s): %s monthly listeners, %d popular", artist_id, name, ml, len(popular))
+                                "artist_name": name or "", "monthly_listeners": ml if ml is not None else "",
+                                "followers": fol if fol is not None else ""})
+            for rank, (city, country, n) in enumerate(about["cities"], 1):
+                city_rows.append({"snapshot_date": day, "captured_at_utc": captured, "artist_id": artist_id,
+                                  "artist_name": name or "", "rank": rank, "city": city,
+                                  "country": country, "listeners": n})
+            log.info("artist %s (%s): %s monthly listeners, %s followers, %d popular, cities: %s",
+                     artist_id, name, ml, fol, len(popular),
+                     ", ".join(f"{c} {n}" for c, _, n in about["cities"]) or "none")
             if discover:
                 try:
                     found = b.discography_tracks(artist_id, None if mode == "full" else FULL_LIMIT)
@@ -411,10 +464,12 @@ def run(discover=True, limit=None, pace=1.0, shard=0, shards=1, out_dir=None, al
         write_csv(out / "tracks.csv", TRACK_FIELDS,
                   sorted((t for t in tracks.values() if t["artist_id"] in artists), key=order))
         write_csv(out / "artists.csv", ARTIST_FIELDS, [r for r in artist_rows if r["snapshot_date"] == day])
+        write_csv(out / "artist_cities.csv", CITY_FIELDS, [r for r in city_rows if r["snapshot_date"] == day])
     else:
         write_csv(tracks_path, TRACK_FIELDS, sorted(tracks.values(), key=order))
         write_csv(DATA / "snapshots" / f"{day}.csv", SNAP_FIELDS, snap)
         write_csv(DATA / "artists.csv", ARTIST_FIELDS, artist_rows)
+        write_csv(DATA / "artist_cities.csv", CITY_FIELDS, city_rows)
 
     ok = sum(1 for r in snap if r["status"] == "ok")
     failed = sum(1 for r in snap if r["status"] == "failed")
