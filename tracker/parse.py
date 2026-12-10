@@ -27,3 +27,23 @@ def track_playcount(page_text):
 def monthly_listeners(page_text):
     m = MONTHLY.search(page_text or "")
     return to_int(m.group(1)) if m else None
+
+
+# The artist's About dialog lists the top 5 cities as:
+#   "Kathmandu, NP\n56,723 listeners\nSiliguri, IN\n14,266 listeners..."
+# ("monthly listeners" lines above it don't match: the city line needs ", CC").
+CITY = re.compile(r"^([^\n]+?), ([A-Z]{2})\n([\d][\d,.  ]*) listeners$", re.M)
+FOLLOWERS = re.compile(r"([\d][\d,.  ]*)\nFollowers\b")
+
+
+def top_cities(page_text):
+    """[(city, country_code, listeners), ...] from the About dialog, at most 5."""
+    out = []
+    for m in CITY.finditer(page_text or ""):
+        out.append((m.group(1).strip(), m.group(2), to_int(m.group(3))))
+    return out[:5]
+
+
+def followers(page_text):
+    m = FOLLOWERS.search(page_text or "")
+    return to_int(m.group(1)) if m else None

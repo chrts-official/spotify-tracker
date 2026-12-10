@@ -10,7 +10,8 @@ The first test runs for one month, until 5 Jan 2027. To extend it, change `END_D
 |---|---|
 | `data/snapshots/YYYY-MM-DD.csv` | One row per track per day: total play count and status (`ok`, `hidden` for under ~1,000 plays, or `failed`) |
 | `data/daily_streams.csv` | Streams per track per day, calculated from consecutive snapshots. Flags counts that went down or didn't change |
-| `data/artists.csv` | Monthly listeners per artist per day |
+| `data/artists.csv` | Monthly listeners and followers per artist per day |
+| `data/artist_cities.csv` | Spotify's top 5 cities per artist per day (rank, city, country code, monthly listeners in that city), from the artist page's About dialog. Smaller artists may have fewer or none |
 | `data/tracks.csv` | Every known track. New releases are picked up automatically from the artist's discography |
 
 `2026-12-05` is a manual baseline. Automated snapshots start on 2026-12-06.
