@@ -321,6 +321,7 @@ track_id,track_name,artist_id,first_seen,reason
 5SUk54okDKjWOZgPg7ema0,Tori Tel 2 Timro Photo Dekhai Dekhai,0eHZ0q4Q533RDvbGKcQblC,2026-12-06,popular
 2pjK8906hXPehT2Z4ywNBo,"Yo Dhan Le (From ""Man Bina Ko Dhan"")",0eHZ0q4Q533RDvbGKcQblC,2026-12-06,latest
 2JryIoBFxM90wKaxO69xil,"Yo Dhanle (From ""Man Bina Ko Dhan"")",0eHZ0q4Q533RDvbGKcQblC,2026-12-06,popular
+4UgTLV0W46T6cdkRi30SuQ,Kasari Kasari 3,0eHZ0q4Q533RDvbGKcQblC,2026-12-10,popular
 7lE5OfwV9scaQNQRJqUEXr,Chaina Maile,0fa1dqYAHk0QXsBjLi6X4P,2026-12-05,latest
 6HxHpgfipSF4b1jClT2g8y,Chhaina Maile,0fa1dqYAHk0QXsBjLi6X4P,2026-12-05,popular
 4muDDr4jvY5AFf9ECnkyEA,Ekanta,0fa1dqYAHk0QXsBjLi6X4P,2026-12-05,popular
@@ -651,6 +652,8 @@ track_id,track_name,artist_id,first_seen,reason
 4nRk57jpBy9ybVIpIYm92j,Upanam,1eU31MQ87dnzygk0YkP37v,2026-12-06,latest
 7fvQUa4NL44wq5cU6ATxDh,Sagarsari Chokho Maya,1eU31MQ87dnzygk0YkP37v,2026-12-08,popular
 2TmRzKOlW9bavlGqk8bY4r,Yo Juni Ta Ke,1eU31MQ87dnzygk0YkP37v,2026-12-09,popular
+2H0wIz6LJbDE086JDqgJM9,"Ma Ta Marchhuki Kya Ho - From ""Thooli""",1eU31MQ87dnzygk0YkP37v,2026-12-10,popular
+501mjSgzJiY5BzEQAmRBo8,"Ukali Jada - From ""A Mero Hajur 2""",1eU31MQ87dnzygk0YkP37v,2026-12-10,popular
 08o6OWIYPDNb3yxmf1Bp5g,Dukha Diyerata Sabai,1fzFGucHkW9lOqVPSrKz7q,2026-12-06,latest
 2ZF1vvsb0GSy6FLVoImOEG,Hamro Maya,1fzFGucHkW9lOqVPSrKz7q,2026-12-06,latest
 0SjY0HtFnUCYkugBHiA0f3,Jeevan Mero,1fzFGucHkW9lOqVPSrKz7q,2026-12-06,latest
@@ -1167,6 +1170,7 @@ track_id,track_name,artist_id,first_seen,reason
 7gapV5679CXE0ylgHT5Try,Praya,2yCX1Fy9mf2hkzeTmE3k1X,2026-12-08,latest
 6UPNzEnUuooLBvoJIwoB3g,Lukna Deu,2yCX1Fy9mf2hkzeTmE3k1X,2026-12-09,latest
 5myx9FxV3QwDVP4ou8yVpP,Timro Najarle,2yCX1Fy9mf2hkzeTmE3k1X,2026-12-09,latest
+6B2ZqmkI3ldXb5HRKQ6YAO,"Mero Aakhama - From ""Kammasaka""",2yCX1Fy9mf2hkzeTmE3k1X,2026-12-10,latest
 3drpZ5HqAROqo2mKdIJvRT,3AM,31yppmq1h1mPRzmXgmNKlI,2026-12-05,all
 0LpDchxennKW8l3sehUHlC,AJAVOLI,31yppmq1h1mPRzmXgmNKlI,2026-12-05,all
 1SGkPm58oBsoe8gfDRxQvv,All Eyes On Me,31yppmq1h1mPRzmXgmNKlI,2026-12-05,all
@@ -2218,6 +2222,7 @@ track_id,track_name,artist_id,first_seen,reason
 7yeA5sz8pPBkEaUnH7WuCR,Timi Merai,5uVTzyCO2MknEPABhTCIkz,2026-12-06,latest
 779bKabghhLX4RpnKFIONU,"Vibe Nai Beglai - From ""Chetak- Fully Lifeproof""",5uVTzyCO2MknEPABhTCIkz,2026-12-06,latest
 7gy9f0hS3Egj5gg1joZw0x,मन कि रानी,5uVTzyCO2MknEPABhTCIkz,2026-12-06,latest
+1zKWqVF2LlsPzGP17WabxK,Sindhuli Gadhi,5uVTzyCO2MknEPABhTCIkz,2026-12-10,popular
 2bTjVKJIEXCzx5P9PKhgbY,12 Barsa,60zUKn8VMbii4A5pr1d4QF,2026-12-06,all
 3QswpdJGqzODRO9qX1YnCy,Aama,60zUKn8VMbii4A5pr1d4QF,2026-12-06,all
 7JitUGgAMfKuijfd899vi2,BHANNA SAKENAU,60zUKn8VMbii4A5pr1d4QF,2026-12-06,all
@@ -2314,6 +2319,7 @@ track_id,track_name,artist_id,first_seen,reason
 2LFh2TL7lxQ03sjKSqIXzo,Savage,6IDhZtnof66nF4sxTpBYN5,2026-12-07,latest
 69YIYB5kg6avQpVQ9w0lMj,Table Mathi Cash,6IDhZtnof66nF4sxTpBYN5,2026-12-07,latest
 2qabX4pF5ZaljXBVK1Q2Sf,Timi Banew Mero,6IDhZtnof66nF4sxTpBYN5,2026-12-07,popular
+1YKbNotApKDwZM4mR590yp,Legacy,6IDhZtnof66nF4sxTpBYN5,2026-12-10,latest
 4eEJmLXC2PHrKB8MY0ePp0,Aaja Feri,6IvCT1S0QuInFPBqngaStz,2026-12-06,all
 166SNdqVi26SP9qREfMs0F,Haasau Majjale,6IvCT1S0QuInFPBqngaStz,2026-12-06,all
 1gKFQzf3expxyNtqIKbwUf,Ishara,6IvCT1S0QuInFPBqngaStz,2026-12-06,all
