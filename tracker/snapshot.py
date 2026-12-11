@@ -109,8 +109,31 @@ def load_chart_songs():
     return {r["spotify_track_id"]: r for r in rows if r.get("spotify_track_id")}
 
 
-def load_artists():
-    """{artist_id: mode}. Line format: `<id or link> [full|auto]  # comment`."""
+CHRTS_ARTISTS_CSV = "https://raw.githubusercontent.com/chrts-official/chrts-enrichment/main/data/spotify_artists.csv"
+
+
+def load_chrts_artists(url=CHRTS_ARTISTS_CSV):
+    """Artists on chrts charts that config/artists.txt doesn't list yet.
+
+    chrts-enrichment finds their Spotify ids every night. Fails soft: if the
+    file can't be read, the run just uses artists.txt.
+    """
+    import io
+    import urllib.request
+    try:
+        with urllib.request.urlopen(url, timeout=20) as resp:
+            text = resp.read().decode("utf-8")
+    except Exception as e:
+        log.warning("could not read chrts artists (%s); using artists.txt only", e)
+        return {}
+    return {row["spotify_id"]: "auto" for row in csv.DictReader(io.StringIO(text)) if row.get("spotify_id")}
+
+
+def load_artists(include_chrts=True):
+    """{artist_id: mode}. Line format: `<id or link> [full|auto]  # comment`.
+
+    Also adds new chrts artists (mode auto) unless artists.txt already lists them.
+    """
     out = {}
     for line in (ROOT / "config" / "artists.txt").read_text(encoding="utf-8").splitlines():
         parts = line.split("#", 1)[0].split()
@@ -118,6 +141,9 @@ def load_artists():
             continue
         artist_id = parts[0].split("/artist/")[-1].split("?")[0]
         out[artist_id] = parts[1].lower() if len(parts) > 1 else "auto"
+    if include_chrts:
+        for artist_id, mode in load_chrts_artists().items():
+            out.setdefault(artist_id, mode)
     return out
 
 
