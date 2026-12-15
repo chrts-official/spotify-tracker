@@ -221,6 +221,7 @@ track_id,track_name,artist_id,first_seen,reason
 3OUJr6bX1oEMKgZETC6U8t,Usle Jati Maya Timlai,0RqzqV0kx1UnHr9ZHmvptl,2026-12-06,popular
 3EB6fiMHvI01E79PocTUUN,Yo Bhagyama Khot Chha,0RqzqV0kx1UnHr9ZHmvptl,2026-12-06,popular
 65pRtIsovjxgzAB2nUCTsS,Yo Kura Gopya,0RqzqV0kx1UnHr9ZHmvptl,2026-12-06,popular
+0Ao0zWYkqv7VEJdLgj8jTo,Seto Hira,0RqzqV0kx1UnHr9ZHmvptl,2026-12-15,latest
 3KvQ4eYASba3VD2qnljj0F,Antim Palta,0SHER7sbosArqgIsR1iFkv,2026-12-07,all
 38wM8aSFBRlDNFC6Ef4wtn,Chahana Eutai Ho,0SHER7sbosArqgIsR1iFkv,2026-12-07,all
 4WHaGalycjGLX5n3jf4WQq,Dherai (feat. Lochan Bhattarai),0SHER7sbosArqgIsR1iFkv,2026-12-07,all
@@ -908,6 +909,7 @@ track_id,track_name,artist_id,first_seen,reason
 6x8sccmvaKxngXpqPr68qR,SABAI SAKYO,253199qyMnd7q6GltT2g5p,2026-12-05,popular
 6YsMQCErUHcIiPYPJ8R7vt,Sacheko Maya,253199qyMnd7q6GltT2g5p,2026-12-05,latest
 7zlk6yNAgKNZoovfmz2lBU,TAIRINDAI TIYE,253199qyMnd7q6GltT2g5p,2026-12-05,latest
+4hiSf1hUIoKe5rHBoqbDm2,Birami,253199qyMnd7q6GltT2g5p,2026-12-15,latest
 0gLYg3mhQj2lMENCcw2FXa,Banda Kitab - Studio Album,293foNppGAhRam87amfICC,2026-12-05,latest
 3vBwdNvMuNPVlWbdbGVNCV,Drishya - Studio Album,293foNppGAhRam87amfICC,2026-12-05,latest
 3aK5V6F4Fl5iGXhNSTo4SP,Hidchu Sadhai,293foNppGAhRam87amfICC,2026-12-05,popular
@@ -1078,6 +1080,14 @@ track_id,track_name,artist_id,first_seen,reason
 3nPKbfSb4zDpcuVGHAmKxR,Timi Bhayera,2lb1yLe9iV16FKpCJ6R2pL,2026-12-06,all
 3TvUJsHop1eh1Z1TlvTe7u,Timrai Lagi,2lb1yLe9iV16FKpCJ6R2pL,2026-12-06,all
 3BXfVyQFg4WVAPfMJk7mZN,Timrai Lagi,2lb1yLe9iV16FKpCJ6R2pL,2026-12-09,all
+4aDdWwyBsPw2Pa0H8sR3cs,Banideu - Raw,2lb1yLe9iV16FKpCJ6R2pL,2026-12-15,all
+26uj3DvQkgDHXtAFre1xVn,Bhat Bhatey,2lb1yLe9iV16FKpCJ6R2pL,2026-12-15,all
+4YsyrnPQ9euGH60ciHgXEF,Bhulney Chaina,2lb1yLe9iV16FKpCJ6R2pL,2026-12-15,all
+3hFdXmyvRymG700SSdtU70,Maan Mandaina,2lb1yLe9iV16FKpCJ6R2pL,2026-12-15,all
+0DmWjiXDzPXaJkcdlAPMBD,Maya Mutu Bhari,2lb1yLe9iV16FKpCJ6R2pL,2026-12-15,all
+3Ub4UjPOrsfjPBE7wooo5c,Samarpan,2lb1yLe9iV16FKpCJ6R2pL,2026-12-15,all
+5miZViGrqfuqpDJOJKmDJr,Soltini,2lb1yLe9iV16FKpCJ6R2pL,2026-12-15,all
+2sZztHkv3T3xkSj97YdPRy,Suna Meri Juna,2lb1yLe9iV16FKpCJ6R2pL,2026-12-15,all
 62zj0bNHhNaOr2XH2wjEHP,Aija Jindagi sangai basi chiya khaau,2mkyW1mdjE94TEZHPiIk4g,2026-12-06,all
 3BxRGI3FZH4FeFGG7tWssx,Baki Nahola,2mkyW1mdjE94TEZHPiIk4g,2026-12-06,all
 1aVABs7LCijmCCKzicVN4D,Harai Rachu Ma,2mkyW1mdjE94TEZHPiIk4g,2026-12-06,all
@@ -1386,6 +1396,7 @@ track_id,track_name,artist_id,first_seen,reason
 1G26iXOCCOnWQUVdO3DgY2,Timi Nabhai Nahuney - Raw Demo,3SWItS4Rx0TeXI1tcc6gbz,2026-12-06,all
 7I6ImDDyo06cM7hwmMUg3x,Timiley,3SWItS4Rx0TeXI1tcc6gbz,2026-12-06,all
 1u8kr7NBTw3o2seDQcZiSP,Timro Muskan,3SWItS4Rx0TeXI1tcc6gbz,2026-12-06,all
+3mm69CL2AtpHnnh6n0gEK3,Ek Sarko,3SWItS4Rx0TeXI1tcc6gbz,2026-12-15,all
 7mvGKBM2GTXUAkAtRpiU6E,ANNA,3TcNMsKuZUc40MEFsKt3v1,2026-12-06,all
 4Wr94irWFQWqd1qzodkdqs,BRUM BRUM,3TcNMsKuZUc40MEFsKt3v1,2026-12-06,all
 32uU0n6PV0YkaTAmtXEoTU,Bye Bhannu La,3TcNMsKuZUc40MEFsKt3v1,2026-12-06,all
@@ -1989,6 +2000,9 @@ track_id,track_name,artist_id,first_seen,reason
 6LzqQ63Kz114wkpsdPzY6b,Sakdina Bhulna Timilai,4bouw61zlIswQVRFVhGzLk,2026-12-05,latest
 5pjcfTqDaprzL7boAdoJHi,Timro Mayale Badhera Rakha,4bouw61zlIswQVRFVhGzLk,2026-12-05,popular
 5613aTCmh540r0FW13fyrT,Ke Bhako Chha Khai Malai,4bouw61zlIswQVRFVhGzLk,2026-12-07,latest
+3948w70qGQlZIOqcGSRNUd,DALLI | डल्ली,4bouw61zlIswQVRFVhGzLk,2026-12-15,latest
+6Xn8Njy31ygDphSljoA9pP,Piya Piya Tujhe Dil Diya,4bouw61zlIswQVRFVhGzLk,2026-12-15,latest
+21utjgumkhIaMTyZGrBfja,Piya Piya Tujhe Dil Diya,4bouw61zlIswQVRFVhGzLk,2026-12-15,latest
 1uVCXhnUoyyAHtW4DtEVZR,AASHA,4dsJguZqirpWdLIreLdyCi,2026-12-06,popular
 7vUDrsjMigkrfwUaIL6nuS,Aaija,4dsJguZqirpWdLIreLdyCi,2026-12-06,popular
 1kzta1mImEwu4fL5wNVo6N,Aatyaera,4dsJguZqirpWdLIreLdyCi,2026-12-06,latest
@@ -2044,6 +2058,7 @@ track_id,track_name,artist_id,first_seen,reason
 1ME8DgwXbdyvP65i9wXMsd,BROWN,4y4CNS1w4o7XGRggvapdL0,2026-12-06,all
 5wLNuaLqtvCkOwmcO4JYkg,Desperation,4y4CNS1w4o7XGRggvapdL0,2026-12-06,all
 3pDqzLlw1KAvVczRT1dsbz,SUKEKO CHAAAAAAAAAK,4y4CNS1w4o7XGRggvapdL0,2026-12-06,all
+3CuYcRTfvW9gGDVmXwYgIh,GoldCup,4y4CNS1w4o7XGRggvapdL0,2026-12-15,all
 16rmT3zYt9Y0xmaK7Wtgsl,Aama Ko Ashu,51H2QGK8QHxY7lT7lsqW8B,2026-12-06,latest
 0gnTW8S1p5caY74IaPnuKB,Baani Laagyo - feat. AJEX,51H2QGK8QHxY7lT7lsqW8B,2026-12-06,popular
 2g42D6VLyObLLEMhH0mX87,Baby Girl,51H2QGK8QHxY7lT7lsqW8B,2026-12-06,latest
@@ -2690,6 +2705,7 @@ track_id,track_name,artist_id,first_seen,reason
 656glOw2wL43O02UfKBvMK,Yakachha,6rpRkfcT5gYlB0HaniKGvb,2026-12-05,all
 19cjCjQ2rhCUgLUUaZn2Kz,Yathartha,6rpRkfcT5gYlB0HaniKGvb,2026-12-05,all
 0WokXYfd5QggLuhMw3QQEM,Yo Keti Kaha Ko,6rpRkfcT5gYlB0HaniKGvb,2026-12-05,all
+685wj60scaDx7F3HCKGjR0,Seti Khola,6rpRkfcT5gYlB0HaniKGvb,2026-12-15,all
 2w4mzPtyybAbFVTHQAYCGv,Dil Kehta hai,6skAvH5F3We8Q2aw4GjoXZ,2026-12-06,latest
 0Wkti7CEUjMyeB81x45FE8,Eh Kanchi,6skAvH5F3We8Q2aw4GjoXZ,2026-12-06,latest
 6x4nujXLZxJD24K9RWyAyW,Gahiro,6skAvH5F3We8Q2aw4GjoXZ,2026-12-06,latest
