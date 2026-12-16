@@ -565,6 +565,9 @@ track_id,track_name,artist_id,first_seen,reason
 3Ak2V9qvATXoDzA43GAoSh,Timi Nai,1D0B4qrMRfjzDfBlijs3YH,2026-12-05,latest
 6blS4vFfItT4Mh5u84Dq91,Vibration,1D0B4qrMRfjzDfBlijs3YH,2026-12-05,latest
 3ZQN9BKZwrjmlGdmSK6ULK,Yo Mutu Mero,1D0B4qrMRfjzDfBlijs3YH,2026-12-05,popular
+5bD2oCfkHcSnb0Ot4OyWaV,Fulbari,1D0B4qrMRfjzDfBlijs3YH,2026-12-16,latest
+1qPoVnGOtJcoss5w471MdX,Laijau Hai Timro Ghar,1D0B4qrMRfjzDfBlijs3YH,2026-12-16,latest
+7gSAmqPG8INxLjFUCmRdC9,Saat Samundra,1D0B4qrMRfjzDfBlijs3YH,2026-12-16,latest
 4OrweQIvX6J132BW1Dyjvh,2026,1JjfJkJQTU0jYDABpyqdau,2026-12-06,latest
 6GLp5EVr2uGoMIVqoKVTG5,Angalney Chu (Hip Hop Version),1JjfJkJQTU0jYDABpyqdau,2026-12-06,popular
 1pBW2YHbm4dgwgDVMTmsQW,Balyakal,1JjfJkJQTU0jYDABpyqdau,2026-12-06,popular
@@ -739,6 +742,7 @@ track_id,track_name,artist_id,first_seen,reason
 0lfCxJ0PWrUD70I0GHtH9T,Tibra Chahana,1iCBZgVTTvTSn8imQ9XMaJ,2026-12-06,all
 6Pz9Yjud2kcE5iB9iDLkGm,Timi Ra Ma,1iCBZgVTTvTSn8imQ9XMaJ,2026-12-06,all
 4Ky2ipGbHUuTuxjnMskK0V,Fakaula Timilai,1iCBZgVTTvTSn8imQ9XMaJ,2026-12-08,all
+10QMvgS9nPj5NGMWO9BYSf,Ban Chari,1iCBZgVTTvTSn8imQ9XMaJ,2026-12-16,all
 6DZmUxdBGWLBpZp3T5BaOB,Budheskal,1lN9l65bGVHJpi5UWolinA,2026-12-06,all
 1UTpy4at32UzTQNein9JiN,Dhankuta,1lN9l65bGVHJpi5UWolinA,2026-12-06,all
 69I64QJVO7AI88WU8xHG5e,Dhankuta (Acoustic Tungna Version),1lN9l65bGVHJpi5UWolinA,2026-12-06,all
@@ -1695,6 +1699,7 @@ track_id,track_name,artist_id,first_seen,reason
 3hcgNykp5vgRc9PZfAUUgk,Sarangi Ryai Ryai,3xyGArOOgsJozFuF2ynTxG,2026-12-06,popular
 6hZsrX9QvllUJUYH0aJAEy,Tiharma Deusi ra Bhailo,3xyGArOOgsJozFuF2ynTxG,2026-12-06,latest
 1zStUevRceznzTTl6WlKIw,"Yeta Tirkha Lageko (From ""Prem Geet"")",3xyGArOOgsJozFuF2ynTxG,2026-12-06,popular
+38gmrIX6cOo8yTd7VCUTZi,Bihe Nagara Bhaiho,3xyGArOOgsJozFuF2ynTxG,2026-12-16,popular
 6RpIgW59JYtaFxIhzzl6fo,A szerelem sós,3yhsqiB9lwxLJsw0TeaSg0,2026-12-12,all
 5gEh6s0m5Nb5AeFuZfvHNR,A szerelem sós - Radio Edit,3yhsqiB9lwxLJsw0TeaSg0,2026-12-12,all
 5sqC0QLXWvRGM6mj6YEsa6,All Alone,3yhsqiB9lwxLJsw0TeaSg0,2026-12-12,all
@@ -1973,6 +1978,7 @@ track_id,track_name,artist_id,first_seen,reason
 3mR5BlYrrVtK5hkcwXoCyx,Tansen Ki Nani Le,4XucIvxOYGw0zChrCi8nZQ,2026-12-06,latest
 1xg4GCbgHHxiQtjNk4mqGx,Mero Maya Lagcha Lagdaina,4XucIvxOYGw0zChrCi8nZQ,2026-12-09,popular
 1x8ehQ16kkk56nYPUo0ghm,Maita Bata,4XucIvxOYGw0zChrCi8nZQ,2026-12-14,popular
+1LLpuu8AYEcnqOFDcbapcz,Yauta Galti Bhayo Hajur,4XucIvxOYGw0zChrCi8nZQ,2026-12-16,popular
 1HfopjWLiG2ci69Md1AdAo,Forever,4agubnRqj4q1dPR2wuUniV,2026-12-06,all
 1xsqR8ORFzVLH0rOV9nhi8,Forever - Sped Up Version,4agubnRqj4q1dPR2wuUniV,2026-12-06,all
 19MqZzHctHAsLqPqmMj54V,Maya,4agubnRqj4q1dPR2wuUniV,2026-12-06,all
@@ -2199,6 +2205,7 @@ track_id,track_name,artist_id,first_seen,reason
 2r33Pf7NbGPYqkBoaPX51P,Timi Royeko Pal,5QFomiFtF0mfREM04k9XRV,2026-12-06,popular
 7ou0GN8pPecPGF5uNTPZ2r,Mero Eutai Chaha Chha,5QFomiFtF0mfREM04k9XRV,2026-12-13,latest
 7kiV2eTd8OCVX6vvqqhUFu,Sunkai Mahal,5QFomiFtF0mfREM04k9XRV,2026-12-13,latest
+6zW20NVDSI6q34cw7us0Qv,Ma Ta Dhulo,5QFomiFtF0mfREM04k9XRV,2026-12-16,latest
 03BjH2SL1lAB2M55Gcj2pV,Bardali,5R5EUMWsrYDt3ItavrP6C5,2026-12-05,popular
 6OS3Cc0jTm7H5qd5feuAIe,"Bela Bela - From ""Rammita Koo Pirati""",5R5EUMWsrYDt3ItavrP6C5,2026-12-05,latest
 4K89JJQ1ufCWJ4zKLlEIxA,Estai Raicha,5R5EUMWsrYDt3ItavrP6C5,2026-12-05,latest
@@ -2506,6 +2513,7 @@ track_id,track_name,artist_id,first_seen,reason
 0kNp5jOWWJ4FbeRZfZlu7X,Sajaya,6UNgDLnHnhpH1LWhw3BovX,2026-12-05,latest
 1hY3EQXHD2j2AC5HXP4d7W,Samjhera Timilai,6UNgDLnHnhpH1LWhw3BovX,2026-12-05,latest
 09sxm4D8eR7zb1KdyZvmpN,Timle Chhode Pachhi,6UNgDLnHnhpH1LWhw3BovX,2026-12-05,popular
+13hHbDWK8TnMCOZ6MVAID6,Hera Bainile,6UNgDLnHnhpH1LWhw3BovX,2026-12-16,latest
 19ZjUTbQdZ9n3U70A7SLHN,Banawati,6YLrENtv01blZGXnqOuxuy,2026-12-06,all
 47b2YA5OfNaFToOjBpAjMp,Banawati - The Poet Idol S1,6YLrENtv01blZGXnqOuxuy,2026-12-06,all
 6E6Vb5mRYLGrFyP08NY8pG,Birami,6YLrENtv01blZGXnqOuxuy,2026-12-06,all
@@ -2620,6 +2628,7 @@ track_id,track_name,artist_id,first_seen,reason
 52BdpzDYx5piobSlXXHHlA,Tohar Sugandha,6nd5VuJ2EqTrDb86713vs0,2026-12-06,popular
 2HIyzDQNZmy791IqnviOHo,Neon Skies,6nd5VuJ2EqTrDb86713vs0,2026-12-07,latest
 4cLhGoUcckg8FigYYoGoJH,Sasto Mutu,6nd5VuJ2EqTrDb86713vs0,2026-12-12,popular
+2fUlQ3zVQwnBqZbuUFyFyH,Bedana,6nd5VuJ2EqTrDb86713vs0,2026-12-16,popular
 6scwVyEuzz4ymQdsgpYUMU,Baimaani - Original,6ngr7eH8iGANvFG3QJlSmh,2026-12-06,all
 2SDbOJYOoxoAGHtROTXyiW,Dhanyavaad,6ngr7eH8iGANvFG3QJlSmh,2026-12-06,all
 2Ohrw2I18KsjLRrg97Tq1Y,Malai Tha Cha,6ngr7eH8iGANvFG3QJlSmh,2026-12-06,all
