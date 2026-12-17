@@ -586,6 +586,7 @@ track_id,track_name,artist_id,first_seen,reason
 5LVc0OMUFrAocDbZZrsnSm,Tayari Ko Tayari,1JjfJkJQTU0jYDABpyqdau,2026-12-06,popular
 1karlg3DCNlV9RPecV1alw,Untitled 2,1JjfJkJQTU0jYDABpyqdau,2026-12-06,popular
 530Me3HNMzu0MCN6c5cXlx,Wada 06,1JjfJkJQTU0jYDABpyqdau,2026-12-06,latest
+2QHsuPjoxtrK4WyLcSSYBd,Tayari,1JjfJkJQTU0jYDABpyqdau,2026-12-18,popular
 5j7HArVpNrtRaS9gpoJY7m,Angel,1P615fABGO1PqYsSqOCA79,2026-12-06,all
 2mnswOYP4n1bX9qnQBfjdm,Boy in the Hood,1P615fABGO1PqYsSqOCA79,2026-12-06,all
 6TEIi0xU95BD7iF5gCES5g,Breathe,1P615fABGO1PqYsSqOCA79,2026-12-06,all
@@ -1102,6 +1103,7 @@ track_id,track_name,artist_id,first_seen,reason
 5ZJxURkcf3FhvvjJcWFPhZ,Thamel Ko Bato,2mkyW1mdjE94TEZHPiIk4g,2026-12-06,all
 0RupRwTiPYEutotiC22OWI,Udna Man Cha,2mkyW1mdjE94TEZHPiIk4g,2026-12-06,all
 4N0WD0OMRLxE6I52YHHL0X,Unn Ko Sweater,2mkyW1mdjE94TEZHPiIk4g,2026-12-06,all
+1CPaafB0rxjZjvCkJWinDf,Samaya,2mkyW1mdjE94TEZHPiIk4g,2026-12-18,all
 3IO3pgEPr2VZSDpvJfuO9H,Aau Timi,2nf250dBP11CViGasSlqqY,2026-12-06,all
 6IBWMCX0WvA5wqSknRfMiD,Adhuro,2nf250dBP11CViGasSlqqY,2026-12-06,all
 26cIf8AW0kMeRGMpG56pjq,Bhanideu Na,2nf250dBP11CViGasSlqqY,2026-12-06,all
@@ -1291,6 +1293,7 @@ track_id,track_name,artist_id,first_seen,reason
 1Y0Vz5DvbDqWrjJHJrgRqP,Timrai Naam Ko Sindur Chura,3A8vvK1BM605LNNt27r8ZG,2026-12-05,latest
 00GMLn1grQtJzdINOeCjIS,Ful Fylera Khasyo (Fast Verson),3A8vvK1BM605LNNt27r8ZG,2026-12-12,latest
 0mPTb1IcuwQrYDwDTgP2nt,Lahure Gayo Relaima,3A8vvK1BM605LNNt27r8ZG,2026-12-12,latest
+2TZjKG5FKM3jgbh2TFzHck,Lahure UK Ko,3A8vvK1BM605LNNt27r8ZG,2026-12-18,latest
 7Hv6Jy6VgxkmJqZLQSClf2,Naparkha bhane hunthyo,3E7EQp5VWsxLqyus9VwQFC,2026-12-05,all
 72Hvt0tyl95h3343vMaf68,Sajilai Birsideu,3E7EQp5VWsxLqyus9VwQFC,2026-12-05,all
 0iRqHaj2lJaeKm26DqFyLC,Aaja Ko Din,3HvGfmYp6VzfSqAT9ccE6U,2026-12-06,all
@@ -1401,6 +1404,7 @@ track_id,track_name,artist_id,first_seen,reason
 7I6ImDDyo06cM7hwmMUg3x,Timiley,3SWItS4Rx0TeXI1tcc6gbz,2026-12-06,all
 1u8kr7NBTw3o2seDQcZiSP,Timro Muskan,3SWItS4Rx0TeXI1tcc6gbz,2026-12-06,all
 3mm69CL2AtpHnnh6n0gEK3,Ek Sarko,3SWItS4Rx0TeXI1tcc6gbz,2026-12-15,all
+1Jj75Cq6I6qzQR0X6AQXHw,Bujhideu,3SWItS4Rx0TeXI1tcc6gbz,2026-12-18,all
 7mvGKBM2GTXUAkAtRpiU6E,ANNA,3TcNMsKuZUc40MEFsKt3v1,2026-12-06,all
 4Wr94irWFQWqd1qzodkdqs,BRUM BRUM,3TcNMsKuZUc40MEFsKt3v1,2026-12-06,all
 32uU0n6PV0YkaTAmtXEoTU,Bye Bhannu La,3TcNMsKuZUc40MEFsKt3v1,2026-12-06,all
@@ -2326,6 +2330,7 @@ track_id,track_name,artist_id,first_seen,reason
 779bKabghhLX4RpnKFIONU,"Vibe Nai Beglai - From ""Chetak- Fully Lifeproof""",5uVTzyCO2MknEPABhTCIkz,2026-12-06,latest
 7gy9f0hS3Egj5gg1joZw0x,मन कि रानी,5uVTzyCO2MknEPABhTCIkz,2026-12-06,latest
 1zKWqVF2LlsPzGP17WabxK,Sindhuli Gadhi,5uVTzyCO2MknEPABhTCIkz,2026-12-10,popular
+0fy5c0hxuckAdZHPhkXFmN,Prarthana (Live in Kirtipur),5uVTzyCO2MknEPABhTCIkz,2026-12-18,latest
 7JitUGgAMfKuijfd899vi2,BHANNA SAKENAU,60zUKn8VMbii4A5pr1d4QF,2026-12-06,latest
 2CBJ134guMS0gGj9KwNHcq,BIG NORZZA,60zUKn8VMbii4A5pr1d4QF,2026-12-06,latest
 63wahKQiAS5Dc8fGeuckDW,Chitthi,60zUKn8VMbii4A5pr1d4QF,2026-12-06,popular
