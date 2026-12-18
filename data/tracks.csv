@@ -147,6 +147,7 @@ track_id,track_name,artist_id,first_seen,reason
 3O39xCQsPemoYriymKrUhn,Sakalaka Boom Boom,0IXbZ2FQdbXpFeB4Udht6B,2026-12-05,latest
 7zdwnCasp6CDLyzpkQGWyr,Surti Maddai,0IXbZ2FQdbXpFeB4Udht6B,2026-12-05,popular
 0m6CRZdyMpDyyuNHkNiMDc,Yanimaya,0IXbZ2FQdbXpFeB4Udht6B,2026-12-05,latest
+53twSqZqfStrYlmKQx8pYJ,Butwal Bajaraiko,0IXbZ2FQdbXpFeB4Udht6B,2026-12-19,latest
 4fFNoOYHdzVvCTZX31RGC4,Altar Prostitusi,0JxOZBo33pNpB9e7ZED3Vc,2026-12-12,all
 0a8Fxk8fh4guem1sZ00UYJ,Bunuh Membunuh,0JxOZBo33pNpB9e7ZED3Vc,2026-12-12,all
 014Q4JEhEY8rVjQY4h8CFk,Festival Kematian,0JxOZBo33pNpB9e7ZED3Vc,2026-12-12,all
@@ -314,6 +315,7 @@ track_id,track_name,artist_id,first_seen,reason
 5goiQFkspPiRzrc1DhjKsk,Pakera Khako Fal,0dEvrhNVs5x5i20nTEWuDJ,2026-12-05,popular
 22oW5QcWHvekcayyrExKw7,Pilayo Sathile,0dEvrhNVs5x5i20nTEWuDJ,2026-12-05,popular
 1XnpMdsXXfX3NAHbbMOSyU,Timi Arkai Ko Bhaisakyau,0dEvrhNVs5x5i20nTEWuDJ,2026-12-11,popular
+20MudJfowRrWvxnnB93bTU,Bujhe Ki Chhu Maile,0dEvrhNVs5x5i20nTEWuDJ,2026-12-19,latest
 6GYg3LpnzmiZdvRlTHgu1L,"Ba Aama (From ""Man Bina Ko Dhan"")",0eHZ0q4Q533RDvbGKcQblC,2026-12-06,latest
 7x0kzaRzP4dRiGkCFLhNSH,Bhana Ke Garchhau,0eHZ0q4Q533RDvbGKcQblC,2026-12-06,latest
 6lfWztVklDbFLwtNFTPni5,Deusire,0eHZ0q4Q533RDvbGKcQblC,2026-12-06,popular
@@ -1294,6 +1296,8 @@ track_id,track_name,artist_id,first_seen,reason
 00GMLn1grQtJzdINOeCjIS,Ful Fylera Khasyo (Fast Verson),3A8vvK1BM605LNNt27r8ZG,2026-12-12,latest
 0mPTb1IcuwQrYDwDTgP2nt,Lahure Gayo Relaima,3A8vvK1BM605LNNt27r8ZG,2026-12-12,latest
 2TZjKG5FKM3jgbh2TFzHck,Lahure UK Ko,3A8vvK1BM605LNNt27r8ZG,2026-12-18,latest
+20MudJfowRrWvxnnB93bTU,Bujhe Ki Chhu Maile,3A8vvK1BM605LNNt27r8ZG,2026-12-19,latest
+7eCRVc6GFZVwiQklaLjK8W,Buki Phool,3A8vvK1BM605LNNt27r8ZG,2026-12-19,latest
 7Hv6Jy6VgxkmJqZLQSClf2,Naparkha bhane hunthyo,3E7EQp5VWsxLqyus9VwQFC,2026-12-05,all
 72Hvt0tyl95h3343vMaf68,Sajilai Birsideu,3E7EQp5VWsxLqyus9VwQFC,2026-12-05,all
 0iRqHaj2lJaeKm26DqFyLC,Aaja Ko Din,3HvGfmYp6VzfSqAT9ccE6U,2026-12-06,all
@@ -1538,6 +1542,7 @@ track_id,track_name,artist_id,first_seen,reason
 7pxqqKqBIK3BHUXU0euizC,Timi Bina (Siwaxa Version) - Remix,3kkNLwATkgYS5e0DwDmn2i,2026-12-06,all
 4DpQz7xu2aLVVsFy3m9XZt,Timi Hasi Rakha,3kkNLwATkgYS5e0DwDmn2i,2026-12-06,all
 3YhyTW5JLxaAQ9xaww5BLd,म.,3kkNLwATkgYS5e0DwDmn2i,2026-12-06,all
+6hCvViD9TQ0qTck7jStG2v,Ahile Samma,3kkNLwATkgYS5e0DwDmn2i,2026-12-19,all
 1CD5FvZSbyc2geX9oUVtvy,Bani Parecha,3lVjPNVSxQxVAp8XPF3nJi,2026-12-06,all
 6j2XRXMIm6pDnx9X2cDpvn,Chikaar,3lVjPNVSxQxVAp8XPF3nJi,2026-12-06,all
 4c2Zb20T5oUhz70kSKp26P,Doshi,3lVjPNVSxQxVAp8XPF3nJi,2026-12-06,all
@@ -1683,6 +1688,7 @@ track_id,track_name,artist_id,first_seen,reason
 59JE53KnlK2RIrJIZtNyO1,Timro Bolima,3weEbZpMIvB6dHJjuXqcqB,2026-12-05,latest
 23Axa8ThbEkJpfpxGs5I6y,Upahaar,3weEbZpMIvB6dHJjuXqcqB,2026-12-05,popular
 2wqvCjH1PWawaGwLZreVY6,Yaad Haruma,3weEbZpMIvB6dHJjuXqcqB,2026-12-05,latest
+1xu6spXIax2nQW3tM1Wc5W,Niyaali Hera,3weEbZpMIvB6dHJjuXqcqB,2026-12-19,latest
 4HgOSdQbLCZybU9yN37wJM,Balla Po Peer Parnathalyo,3xyGArOOgsJozFuF2ynTxG,2026-12-06,popular
 0kHPDNdJKESaWomvoGXlII,Campus Padna Aauni,3xyGArOOgsJozFuF2ynTxG,2026-12-06,popular
 4mmzT5jQTo5SeHKlS6eHIA,Dashain Aayo Tihar Aayo - Mann Sarai Ramayo,3xyGArOOgsJozFuF2ynTxG,2026-12-06,latest
@@ -2013,6 +2019,7 @@ track_id,track_name,artist_id,first_seen,reason
 3948w70qGQlZIOqcGSRNUd,DALLI | डल्ली,4bouw61zlIswQVRFVhGzLk,2026-12-15,latest
 6Xn8Njy31ygDphSljoA9pP,Piya Piya Tujhe Dil Diya,4bouw61zlIswQVRFVhGzLk,2026-12-15,latest
 21utjgumkhIaMTyZGrBfja,Piya Piya Tujhe Dil Diya,4bouw61zlIswQVRFVhGzLk,2026-12-15,latest
+1vinHXvBbDk6OsAGdekVsc,Khushi Kaha Chha,4bouw61zlIswQVRFVhGzLk,2026-12-19,latest
 1uVCXhnUoyyAHtW4DtEVZR,AASHA,4dsJguZqirpWdLIreLdyCi,2026-12-06,popular
 7vUDrsjMigkrfwUaIL6nuS,Aaija,4dsJguZqirpWdLIreLdyCi,2026-12-06,popular
 1kzta1mImEwu4fL5wNVo6N,Aatyaera,4dsJguZqirpWdLIreLdyCi,2026-12-06,latest
@@ -2211,6 +2218,8 @@ track_id,track_name,artist_id,first_seen,reason
 7ou0GN8pPecPGF5uNTPZ2r,Mero Eutai Chaha Chha,5QFomiFtF0mfREM04k9XRV,2026-12-13,latest
 7kiV2eTd8OCVX6vvqqhUFu,Sunkai Mahal,5QFomiFtF0mfREM04k9XRV,2026-12-13,latest
 6zW20NVDSI6q34cw7us0Qv,Ma Ta Dhulo,5QFomiFtF0mfREM04k9XRV,2026-12-16,latest
+7iYJgoj6OarsC61pH1q9jC,Nabhana Timi Malai,5QFomiFtF0mfREM04k9XRV,2026-12-19,latest
+0imjIqduHtY2gBxv0APOae,Swartha Nabhako Maya,5QFomiFtF0mfREM04k9XRV,2026-12-19,latest
 03BjH2SL1lAB2M55Gcj2pV,Bardali,5R5EUMWsrYDt3ItavrP6C5,2026-12-05,popular
 6OS3Cc0jTm7H5qd5feuAIe,"Bela Bela - From ""Rammita Koo Pirati""",5R5EUMWsrYDt3ItavrP6C5,2026-12-05,latest
 4K89JJQ1ufCWJ4zKLlEIxA,Estai Raicha,5R5EUMWsrYDt3ItavrP6C5,2026-12-05,latest
@@ -2331,6 +2340,11 @@ track_id,track_name,artist_id,first_seen,reason
 7gy9f0hS3Egj5gg1joZw0x,मन कि रानी,5uVTzyCO2MknEPABhTCIkz,2026-12-06,latest
 1zKWqVF2LlsPzGP17WabxK,Sindhuli Gadhi,5uVTzyCO2MknEPABhTCIkz,2026-12-10,popular
 0fy5c0hxuckAdZHPhkXFmN,Prarthana (Live in Kirtipur),5uVTzyCO2MknEPABhTCIkz,2026-12-18,latest
+6PKQhEMOCN8CaCB2UXSc5r,Herana,5wFdihWrR9vQiDMiQpJpEb,2026-12-19,all
+61xr3tOFtUJBZ9BRkEWkcP,Kaalo Bhoot,5wFdihWrR9vQiDMiQpJpEb,2026-12-19,all
+5zsJEDR6al3gugbGFLhPgN,Ktmwest Anthem,5wFdihWrR9vQiDMiQpJpEb,2026-12-19,all
+0VMMxImW6JsHAC2y2zXPN1,Swoyambhu Street,5wFdihWrR9vQiDMiQpJpEb,2026-12-19,all
+2kokjxQp1VIL7uzb52oVvK,Thootie,5wFdihWrR9vQiDMiQpJpEb,2026-12-19,all
 7JitUGgAMfKuijfd899vi2,BHANNA SAKENAU,60zUKn8VMbii4A5pr1d4QF,2026-12-06,latest
 2CBJ134guMS0gGj9KwNHcq,BIG NORZZA,60zUKn8VMbii4A5pr1d4QF,2026-12-06,latest
 63wahKQiAS5Dc8fGeuckDW,Chitthi,60zUKn8VMbii4A5pr1d4QF,2026-12-06,popular
@@ -2791,6 +2805,18 @@ track_id,track_name,artist_id,first_seen,reason
 1C3avQIzVzbjmzQvZzb5cf,Ajambari Jhari,6yP8t9WcqtgkxLw7d7878O,2026-12-06,all
 6Cp3Hbx7GNZCAT10VjeGg6,K Hola,6yP8t9WcqtgkxLw7d7878O,2026-12-06,all
 0F83h66cujfw5909b8Qglm,Malai Sochirahane,6yP8t9WcqtgkxLw7d7878O,2026-12-06,all
+7wE2zZa2bFVBMNpdpCebWn,Minute,6zQyrNV9EX9quX1MEso6uG,2026-12-19,all
+4h4EtpUw7L3K3y6xuhaBRz,Sunset Blvd,6zQyrNV9EX9quX1MEso6uG,2026-12-19,all
+7mb4Z6u2mDtrxUNolCZVzX,WYA BABY,6zQyrNV9EX9quX1MEso6uG,2026-12-19,all
+1yPDnsDqAq4nSLCmZkQTss,YOUTH,6zQyrNV9EX9quX1MEso6uG,2026-12-19,all
+0hyGXEUIBJJXuEI9jpOQHj,bleed my chain,6zQyrNV9EX9quX1MEso6uG,2026-12-19,all
+5vK3mSNOntTMV5QA0D5rq0,do u know,6zQyrNV9EX9quX1MEso6uG,2026-12-19,all
+1tArHYjVg3J9LF50SJ1B4L,lil sxy,6zQyrNV9EX9quX1MEso6uG,2026-12-19,all
+4BIITeRQ3twMPrhuY4D9Nn,mileage,6zQyrNV9EX9quX1MEso6uG,2026-12-19,all
+7x3cFLshtUoQlg90vFEuex,moon,6zQyrNV9EX9quX1MEso6uG,2026-12-19,all
+7AMP8VUEo4kyYXpNnooYsJ,owe me money,6zQyrNV9EX9quX1MEso6uG,2026-12-19,all
+18MxA8xbF8hqs9CykBvLjv,penthouse curtains,6zQyrNV9EX9quX1MEso6uG,2026-12-19,all
+4xQ3fsz0rSlwsuYzg9KOcK,sprite,6zQyrNV9EX9quX1MEso6uG,2026-12-19,all
 1sYWDqty1vpp661Tsmnhfi,Autumn,71IOoPxFfjsAKcSHMrmENY,2026-12-06,all
 2etMr4eGg7OPBExnZzWHrS,BAJA,71IOoPxFfjsAKcSHMrmENY,2026-12-06,all
 1lGOs0TnXUTn0z7UdxCaCq,BASANTI / HEARTBREAKER,71IOoPxFfjsAKcSHMrmENY,2026-12-06,all
