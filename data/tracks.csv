@@ -315,7 +315,6 @@ track_id,track_name,artist_id,first_seen,reason
 5goiQFkspPiRzrc1DhjKsk,Pakera Khako Fal,0dEvrhNVs5x5i20nTEWuDJ,2026-12-05,popular
 22oW5QcWHvekcayyrExKw7,Pilayo Sathile,0dEvrhNVs5x5i20nTEWuDJ,2026-12-05,popular
 1XnpMdsXXfX3NAHbbMOSyU,Timi Arkai Ko Bhaisakyau,0dEvrhNVs5x5i20nTEWuDJ,2026-12-11,popular
-20MudJfowRrWvxnnB93bTU,Bujhe Ki Chhu Maile,0dEvrhNVs5x5i20nTEWuDJ,2026-12-19,latest
 6GYg3LpnzmiZdvRlTHgu1L,"Ba Aama (From ""Man Bina Ko Dhan"")",0eHZ0q4Q533RDvbGKcQblC,2026-12-06,latest
 7x0kzaRzP4dRiGkCFLhNSH,Bhana Ke Garchhau,0eHZ0q4Q533RDvbGKcQblC,2026-12-06,latest
 6lfWztVklDbFLwtNFTPni5,Deusire,0eHZ0q4Q533RDvbGKcQblC,2026-12-06,popular
@@ -484,6 +483,7 @@ track_id,track_name,artist_id,first_seen,reason
 2ERSgYiq1aSa4knpvsadvK,Pokhreli Bagh,0qZxdyeTO4GzVJlqG1GkoY,2026-12-06,latest
 1wuBkXrLuq8LXU1T421rP4,Tyaag,0qZxdyeTO4GzVJlqG1GkoY,2026-12-06,popular
 4llxGATUP7vRHVDKKuqR1G,URLI AAYO GANDAKI (ANNAPURNA SPIKER KINGS ANTHEM),0qZxdyeTO4GzVJlqG1GkoY,2026-12-06,latest
+1A9zh54e3QUntBWwIXyfF1,4:30 AM,0qZxdyeTO4GzVJlqG1GkoY,2026-12-20,latest
 0B4VUJUQa50clc904XYpiS,Aam Nepali Buwa,10PevUUxHvpHMmnSABHeIt,2026-12-06,all
 2kH7BXLlTarN33sh2uaQDM,Aam Nepali Buwaa,10PevUUxHvpHMmnSABHeIt,2026-12-06,all
 3KoacAoIHsIQOCatMN5DEq,Balidan,10PevUUxHvpHMmnSABHeIt,2026-12-06,all
@@ -2429,6 +2429,7 @@ track_id,track_name,artist_id,first_seen,reason
 4jJ7YzMSfyu8d0wiuNR5ha,Skip That,6GHU66gXOLxOKv1XURhhTV,2026-12-06,latest
 7HV8y5OrRttXarzj2Vi5L8,Thundersound,6GHU66gXOLxOKv1XURhhTV,2026-12-06,popular
 7z31GGoQTJhwsJ0z6ABi5S,Money Flow,6GHU66gXOLxOKv1XURhhTV,2026-12-09,popular
+6xwIcdE3ordAu6U6drJyQb,Okhati,6GHU66gXOLxOKv1XURhhTV,2026-12-20,popular
 7Blbh1US88oNoJf2aniVc0,25,6IDhZtnof66nF4sxTpBYN5,2026-12-07,popular
 1G3OcP1cwGR6oQ3N4aa1pR,Anxiety,6IDhZtnof66nF4sxTpBYN5,2026-12-07,latest
 2n3NoiAwHcCLySyLMAPuBR,Basa Sangai,6IDhZtnof66nF4sxTpBYN5,2026-12-07,latest
