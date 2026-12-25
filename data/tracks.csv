@@ -316,6 +316,7 @@ track_id,track_name,artist_id,first_seen,reason
 5goiQFkspPiRzrc1DhjKsk,Pakera Khako Fal,0dEvrhNVs5x5i20nTEWuDJ,2026-12-05,popular
 22oW5QcWHvekcayyrExKw7,Pilayo Sathile,0dEvrhNVs5x5i20nTEWuDJ,2026-12-05,popular
 1XnpMdsXXfX3NAHbbMOSyU,Timi Arkai Ko Bhaisakyau,0dEvrhNVs5x5i20nTEWuDJ,2026-12-11,popular
+1CNzetbQursL93uce1dtYu,Timi Dhadkan,0dEvrhNVs5x5i20nTEWuDJ,2026-12-26,latest
 6GYg3LpnzmiZdvRlTHgu1L,"Ba Aama (From ""Man Bina Ko Dhan"")",0eHZ0q4Q533RDvbGKcQblC,2026-12-06,latest
 7x0kzaRzP4dRiGkCFLhNSH,Bhana Ke Garchhau,0eHZ0q4Q533RDvbGKcQblC,2026-12-06,latest
 6lfWztVklDbFLwtNFTPni5,Deusire,0eHZ0q4Q533RDvbGKcQblC,2026-12-06,popular
@@ -369,6 +370,7 @@ track_id,track_name,artist_id,first_seen,reason
 4GALpHDRGAn5QNHs0Yyxhg,Red Bull Babal (Fan Anthem),0gTPLPuJTQxtB0hN6KMW8n,2026-12-06,latest
 626TxjJsKMPpWAzIc77THu,Tadha,0gTPLPuJTQxtB0hN6KMW8n,2026-12-06,popular
 4VuWDUwzzpWRhLk7k1BfWt,UTHYO BASYO,0gTPLPuJTQxtB0hN6KMW8n,2026-12-06,popular
+5e6c0bi6DseFMYuPqHzY5I,Manakamana,0gTPLPuJTQxtB0hN6KMW8n,2026-12-26,popular
 7A55lRzOWH8W6dQss0EN7e,Aandhii (Sagar Agadi),0iK3Z8bWIvj3PKVcUoOwGM,2026-12-06,all
 1peVCfcaQjdPhR25GlAUBo,Aashaa (II),0iK3Z8bWIvj3PKVcUoOwGM,2026-12-06,all
 24XRa2FDaozQGV5jM5J83x,"Ajhai Pani,",0iK3Z8bWIvj3PKVcUoOwGM,2026-12-06,all
@@ -3034,6 +3036,7 @@ track_id,track_name,artist_id,first_seen,reason
 2IEW3qQam5TlLmVAcPDxXU,Wild,7DpUj0xjA6iUPrvWgdQv64,2026-12-05,all
 4b0z0TtbDmLE1MmcuzecD4,Yo Dharti,7DpUj0xjA6iUPrvWgdQv64,2026-12-05,all
 53i0xE68b25oPdvdnNHlWr,"Andho Kanoon - From ""OUTLAW DAFA 219""",7DpUj0xjA6iUPrvWgdQv64,2026-12-12,all
+5IEptSXe8Gfy2dqNr4gIXi,Yo K Jadu Ho,7DpUj0xjA6iUPrvWgdQv64,2026-12-26,all
 6pc1m4nejW5I41sj6nHayz,Bhagyamaani,7DvqPM8wnJJs2zVcgyXECM,2026-12-06,all
 4MxZ7aTpJb1r0fQhJ5ofKn,Bhagyamaani (Raw) [feat. Manice gandarva],7DvqPM8wnJJs2zVcgyXECM,2026-12-06,all
 38frNB6S2pRQ3CWNkVfmZt,Ganagan Mutu - Raw Acoustic,7DvqPM8wnJJs2zVcgyXECM,2026-12-06,all
