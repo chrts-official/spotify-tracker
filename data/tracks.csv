@@ -592,6 +592,7 @@ track_id,track_name,artist_id,first_seen,reason
 1karlg3DCNlV9RPecV1alw,Untitled 2,1JjfJkJQTU0jYDABpyqdau,2026-12-06,popular
 530Me3HNMzu0MCN6c5cXlx,Wada 06,1JjfJkJQTU0jYDABpyqdau,2026-12-06,latest
 2QHsuPjoxtrK4WyLcSSYBd,Tayari,1JjfJkJQTU0jYDABpyqdau,2026-12-18,popular
+3wkftQ3VgwCBulBRazAg6C,Aatmaghati,1JjfJkJQTU0jYDABpyqdau,2026-12-27,popular
 5j7HArVpNrtRaS9gpoJY7m,Angel,1P615fABGO1PqYsSqOCA79,2026-12-06,all
 2mnswOYP4n1bX9qnQBfjdm,Boy in the Hood,1P615fABGO1PqYsSqOCA79,2026-12-06,all
 6TEIi0xU95BD7iF5gCES5g,Breathe,1P615fABGO1PqYsSqOCA79,2026-12-06,all
@@ -673,6 +674,7 @@ track_id,track_name,artist_id,first_seen,reason
 4iHcmWi4kGGNCEk44ZIXIc,Sasto Mutu,1deQzOQwArAsUgm2WdjtyI,2026-12-05,popular
 2PUAaqMu3nSSk8XFO1xUFZ,Suna Kaanchi,1deQzOQwArAsUgm2WdjtyI,2026-12-05,popular
 0cHOnY3ikBm8e2vYG6Le9T,Suskera,1deQzOQwArAsUgm2WdjtyI,2026-12-05,latest
+2ek8eVDHsdmzPHIhyVNJJe,Parkhaai,1deQzOQwArAsUgm2WdjtyI,2026-12-27,popular
 4wGBiftJ4ukx239NzdwOja,"A Hai Ma Timilai (From ""Khalnayak"")",1eU31MQ87dnzygk0YkP37v,2026-12-06,popular
 3jujVXANGd73sgEj5NPiDP,"Aamaile Bhanthe (From ""Jerry On Top"")",1eU31MQ87dnzygk0YkP37v,2026-12-06,popular
 2k91MhGHD5vyqfCfCkL2Ip,Dashain Dikpal,1eU31MQ87dnzygk0YkP37v,2026-12-06,popular
@@ -2263,6 +2265,7 @@ track_id,track_name,artist_id,first_seen,reason
 6zW20NVDSI6q34cw7us0Qv,Ma Ta Dhulo,5QFomiFtF0mfREM04k9XRV,2026-12-16,latest
 7iYJgoj6OarsC61pH1q9jC,Nabhana Timi Malai,5QFomiFtF0mfREM04k9XRV,2026-12-19,latest
 0imjIqduHtY2gBxv0APOae,Swartha Nabhako Maya,5QFomiFtF0mfREM04k9XRV,2026-12-19,latest
+2Lp59S7cO0gQyjZsvVl9pA,Kati Baschhau Maitikai Kausima,5QFomiFtF0mfREM04k9XRV,2026-12-27,popular
 03BjH2SL1lAB2M55Gcj2pV,Bardali,5R5EUMWsrYDt3ItavrP6C5,2026-12-05,popular
 6OS3Cc0jTm7H5qd5feuAIe,"Bela Bela - From ""Rammita Koo Pirati""",5R5EUMWsrYDt3ItavrP6C5,2026-12-05,latest
 4K89JJQ1ufCWJ4zKLlEIxA,Estai Raicha,5R5EUMWsrYDt3ItavrP6C5,2026-12-05,latest
