@@ -338,6 +338,7 @@ track_id,track_name,artist_id,first_seen,reason
 2JryIoBFxM90wKaxO69xil,"Yo Dhanle (From ""Man Bina Ko Dhan"")",0eHZ0q4Q533RDvbGKcQblC,2026-12-06,popular
 4UgTLV0W46T6cdkRi30SuQ,Kasari Kasari 3,0eHZ0q4Q533RDvbGKcQblC,2026-12-10,popular
 1dpTbrQcWQJ9w4EIEsIUPF,Simple Dimple,0eHZ0q4Q533RDvbGKcQblC,2026-12-12,popular
+2slkciaFbtW55ttD2Nq1DX,Rato Gulab,0eHZ0q4Q533RDvbGKcQblC,2026-12-28,latest
 7lE5OfwV9scaQNQRJqUEXr,Chaina Maile,0fa1dqYAHk0QXsBjLi6X4P,2026-12-05,latest
 6HxHpgfipSF4b1jClT2g8y,Chhaina Maile,0fa1dqYAHk0QXsBjLi6X4P,2026-12-05,popular
 4muDDr4jvY5AFf9ECnkyEA,Ekanta,0fa1dqYAHk0QXsBjLi6X4P,2026-12-05,popular
@@ -1905,6 +1906,7 @@ track_id,track_name,artist_id,first_seen,reason
 2y1dnqn80bF9WosdLu5jEV,Jaalma,4JDWG0j8Lfo8vG9EInupwJ,2026-12-08,popular
 0GwC7XmuqkVias4PfRkgq4,"Kurauni - From ""Jerry On Top""",4JDWG0j8Lfo8vG9EInupwJ,2026-12-08,latest
 0qZk6b6EZ3BApxbafyr4hT,"Ma Kehi Bolu (From ""Panche Baja"")",4JDWG0j8Lfo8vG9EInupwJ,2026-12-08,latest
+4DSwt6AGChGLAS3uNaMxrT,"Thamel Bazar (From ""Loot 2"")",4JDWG0j8Lfo8vG9EInupwJ,2026-12-28,popular
 2aDAIq3vLuLFUUTOy1aZqY,Anderer Mann,4Jd9XCHzRXTB7ZPPVzJoUm,2026-12-24,popular
 4HkRGYJYn1Y99uXpqTyOI6,Au Revoir,4Jd9XCHzRXTB7ZPPVzJoUm,2026-12-24,popular
 56U2ZDstIQzcoIv4ZDbf8D,Au Revoir,4Jd9XCHzRXTB7ZPPVzJoUm,2026-12-24,latest
@@ -2619,6 +2621,7 @@ track_id,track_name,artist_id,first_seen,reason
 1hY3EQXHD2j2AC5HXP4d7W,Samjhera Timilai,6UNgDLnHnhpH1LWhw3BovX,2026-12-05,latest
 09sxm4D8eR7zb1KdyZvmpN,Timle Chhode Pachhi,6UNgDLnHnhpH1LWhw3BovX,2026-12-05,popular
 13hHbDWK8TnMCOZ6MVAID6,Hera Bainile,6UNgDLnHnhpH1LWhw3BovX,2026-12-16,latest
+6CMPzG4CBp1xIPJUaOp0DO,Hera Bainile,6UNgDLnHnhpH1LWhw3BovX,2026-12-28,latest
 19ZjUTbQdZ9n3U70A7SLHN,Banawati,6YLrENtv01blZGXnqOuxuy,2026-12-06,all
 47b2YA5OfNaFToOjBpAjMp,Banawati - The Poet Idol S1,6YLrENtv01blZGXnqOuxuy,2026-12-06,all
 6E6Vb5mRYLGrFyP08NY8pG,Birami,6YLrENtv01blZGXnqOuxuy,2026-12-06,all
@@ -2735,6 +2738,7 @@ track_id,track_name,artist_id,first_seen,reason
 2HIyzDQNZmy791IqnviOHo,Neon Skies,6nd5VuJ2EqTrDb86713vs0,2026-12-07,latest
 4cLhGoUcckg8FigYYoGoJH,Sasto Mutu,6nd5VuJ2EqTrDb86713vs0,2026-12-12,popular
 2fUlQ3zVQwnBqZbuUFyFyH,Bedana,6nd5VuJ2EqTrDb86713vs0,2026-12-16,popular
+7GiFaGcrEOBPv3mphjtXUb,Sutukkai,6nd5VuJ2EqTrDb86713vs0,2026-12-28,popular
 6scwVyEuzz4ymQdsgpYUMU,Baimaani - Original,6ngr7eH8iGANvFG3QJlSmh,2026-12-06,all
 2SDbOJYOoxoAGHtROTXyiW,Dhanyavaad,6ngr7eH8iGANvFG3QJlSmh,2026-12-06,all
 2Ohrw2I18KsjLRrg97Tq1Y,Malai Tha Cha,6ngr7eH8iGANvFG3QJlSmh,2026-12-06,all
@@ -3216,6 +3220,7 @@ track_id,track_name,artist_id,first_seen,reason
 3typtkWk381VXk3g9e5G6g,Rider,7hYNxItHMXHqWW7z8dwJOT,2026-12-06,all
 1gr7BfFdqMl9Mxv7hf5Njc,S. O. S,7hYNxItHMXHqWW7z8dwJOT,2026-12-06,all
 2raWYiQ9FXGKJSAmFBdjwk,Yama Ko Prodigy,7hYNxItHMXHqWW7z8dwJOT,2026-12-06,all
+1iaoliHMYN6crvwEzwHRAL,BOLA,7hYNxItHMXHqWW7z8dwJOT,2026-12-28,all
 1WR2idDFltwws36hCeLN6R,Breakhrts,7jGHWQWO0UcPNnbqGfp65w,2026-12-07,all
 4jyX2AHftvBBmBUIzuaypX,back2back,7jGHWQWO0UcPNnbqGfp65w,2026-12-07,all
 4JSrSJg2bzqBrqENB6TmL4,love,7jGHWQWO0UcPNnbqGfp65w,2026-12-07,all
