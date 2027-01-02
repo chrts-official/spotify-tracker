@@ -657,6 +657,7 @@ track_id,track_name,artist_id,first_seen,reason
 5aTYi6aBg6UKSoX4VAL1nJ,Sanjhako Bela,1bhmp8nhm8Bddn9OKiptAT,2026-12-06,popular
 29Zkx0iJPmL3bqfqLV6Xgd,Swargadapi Gariyashi,1bhmp8nhm8Bddn9OKiptAT,2026-12-06,latest
 0eLQNtNeUaEZQMA5mCj9V3,Yo Mann Ta Mero Nepali Ho,1bhmp8nhm8Bddn9OKiptAT,2026-12-06,popular
+6xyBiqW3m3onbirO9C0IKw,Sixteen Bar Blue,1bhmp8nhm8Bddn9OKiptAT,2027-01-02,popular
 55xxtb3HZ0jDYEBLPYaJrs,9841,1deQzOQwArAsUgm2WdjtyI,2026-12-05,popular
 39XGQFlXyFoXPGtu31X6zK,Basanta,1deQzOQwArAsUgm2WdjtyI,2026-12-05,latest
 0Tv1uSNoZ9eBPfbcOAwpkc,Behuli,1deQzOQwArAsUgm2WdjtyI,2026-12-05,popular
@@ -677,6 +678,7 @@ track_id,track_name,artist_id,first_seen,reason
 2PUAaqMu3nSSk8XFO1xUFZ,Suna Kaanchi,1deQzOQwArAsUgm2WdjtyI,2026-12-05,popular
 0cHOnY3ikBm8e2vYG6Le9T,Suskera,1deQzOQwArAsUgm2WdjtyI,2026-12-05,latest
 2ek8eVDHsdmzPHIhyVNJJe,Parkhaai,1deQzOQwArAsUgm2WdjtyI,2026-12-27,popular
+4Z4m4PElFrOoFodzzFUh2X,Rangibirangi,1deQzOQwArAsUgm2WdjtyI,2027-01-02,latest
 4wGBiftJ4ukx239NzdwOja,"A Hai Ma Timilai (From ""Khalnayak"")",1eU31MQ87dnzygk0YkP37v,2026-12-06,popular
 3jujVXANGd73sgEj5NPiDP,"Aamaile Bhanthe (From ""Jerry On Top"")",1eU31MQ87dnzygk0YkP37v,2026-12-06,popular
 2k91MhGHD5vyqfCfCkL2Ip,Dashain Dikpal,1eU31MQ87dnzygk0YkP37v,2026-12-06,popular
@@ -1080,6 +1082,7 @@ track_id,track_name,artist_id,first_seen,reason
 1rdJiu1PVzH81tygpYOvr0,Rumalaile Bato Chhekaula,2iDWTg1K0mBmGeVXXzxwAL,2026-12-05,popular
 371LmKVy0TTE1HCCb9mZbY,Timrai Jhalko Maya Pal Pal,2iDWTg1K0mBmGeVXXzxwAL,2026-12-05,all
 66EQoHMycb4kXe1AylXi4y,Dhorpatanma Nahur,2iDWTg1K0mBmGeVXXzxwAL,2026-12-23,all
+0kLgJBMyG22QBPtaewvQCs,Mai Pare Baglungko,2iDWTg1K0mBmGeVXXzxwAL,2027-01-02,all
 0ye0Dxc8kinOZzCKsKLGgv,Numbari Suna,2j7LieZQfrENk6tixPZ4j3,2026-12-06,all
 6mP1DbYhbJ59VyuYcNND9N,Seti Khola,2j7LieZQfrENk6tixPZ4j3,2026-12-06,all
 7IEI9uH0uwBxubLRnx3DTI,Banideu - Raw,2lb1yLe9iV16FKpCJ6R2pL,2026-12-06,all
@@ -1189,6 +1192,7 @@ track_id,track_name,artist_id,first_seen,reason
 6SjEXwvwBLMgGJwb9fvKOU,YAKUZA,2rrac0Hg09ogb9uDfIgBIR,2026-12-05,all
 2FTLIG0ijdohkyoaOyzEpH,YOUNG WAVE (Aaljirako),2rrac0Hg09ogb9uDfIgBIR,2026-12-05,all
 10Wn19qqM8RVs0nKFDUMKi,YOUNG WAVE (BHAU NAKHAU),2rrac0Hg09ogb9uDfIgBIR,2026-12-05,all
+1XhN2pWH7SZQ1rxa6W7mWf,PLATA O PLOMO,2rrac0Hg09ogb9uDfIgBIR,2027-01-02,all
 0Gudo9xDJ5wV9lgboS3qeI,Afulai,2s5myQ3ZEion5MyWuxfUSo,2026-12-05,popular
 50TUW4kBXAtdBUZL8pRW2d,Anoutho,2s5myQ3ZEion5MyWuxfUSo,2026-12-05,popular
 2ztThSsZR5vz7uKT1F6x0e,Anoutho - Remastered,2s5myQ3ZEion5MyWuxfUSo,2026-12-05,latest
